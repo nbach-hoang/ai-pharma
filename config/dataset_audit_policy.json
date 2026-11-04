@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "date": "2026-11-04",
+  "stage": "2.1_dataset_audit",
+  "dataset": "AqSolDB author snapshot",
+  "source_commit": "8e02b548fd9a78778ff89a5aa9a460d1a289cc3a",
+  "original_target_unit": "log10(mol/L)",
+  "target_interpretation": "Upstream curated experimental aqueous LogS under heterogeneous or unreported conditions; not a verified intrinsic-equilibrium endpoint.",
+  "preferred_groups": [
+    "G1",
+    "G5"
+  ],
+  "exclude_model_assisted_groups": [
+    "G2",
+    "G3"
+  ],
+  "exclude_discordant_groups": [
+    "G4"
+  ],
+  "allowed_elements": [
+    "H",
+    "C",
+    "N",
+    "O",
+    "P",
+    "S",
+    "F",
+    "Cl",
+    "Br",
+    "I"
+  ],
+  "require_single_component": true,
+  "require_neutral": true,
+  "require_carbon": true,
+  "require_structure_identifier_agreement": true,
+  "source_value_roundtrip_tolerance": 1e-10,
+  "primary_condition_fields": [
+    "endpoint",
+    "solvent",
+    "pH",
+    "temperature_C",
+    "method",
+    "solid_form"
+  ],
+  "publication_filtered_source_sizes": {
+    "A": 6110,
+    "B": 4651,
+    "C": 2603,
+    "D": 2115,
+    "E": 1291,
+    "F": 1210,
+    "G": 1144,
+    "H": 578,
+    "I": 94
+  },
+  "rule_order": [
+    "nonfinite_label",
+    "provenance_unresolved",
+    "inconsistent_group_metadata",
+    "reserved_case_study",
+    "model_assisted_selection",
+    "discordant_repeats",
+    "invalid_smiles",
+    "identifier_disagreement",
+    "multiple_components",
+    "charged_molecule",
+    "no_carbon",
+    "outside_element_scope"
+  ],
+  "selection_status": "provisional_intake_for_step_2.2_not_a_modelling_dataset",
+  "modelling_authorised": false,
+  "next_required_steps": [
+    "2.2: standardise and curate with traceable endpoint/label handling",
+    "2.3: group duplicates and audit full case-study/source overlap before a CP2 modelling decision"
+  ],
+  "unused_as_model_inputs": [
+    "Prediction",
+    "Solubility",
+    "SD",
+    "Occurrences",
+    "Group",
+    "ID",
+    "source_family"
+  ],
+  "descriptor_policy": "Existing upstream descriptors are archival fields; recompute audited features later.",
+  "independence_limit": "Source memberships and Occurrences are not counts of independent laboratory experiments."
+}

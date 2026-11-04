@@ -1,0 +1,159 @@
+{
+  "dataset": "AqSolDB",
+  "dataset_doi": "10.7910/DVN/OVHAW8",
+  "retrieved_on": "2026-11-04",
+  "source_repository": "mcsorkun/AqSolDB",
+  "source_commit": "8e02b548fd9a78778ff89a5aa9a460d1a289cc3a",
+  "source_commit_date": "2020-04-18T15:35:25Z",
+  "dataverse_access": "HTML robot/JavaScript verification; official API returned HTTP 403; not represented as a verified Dataverse file export.",
+  "files": [
+    {
+      "upstream_path": "results/data_curated.csv",
+      "path": "data/raw/aqsoldb/results/data_curated.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/results/data_curated.csv",
+      "bytes": 3750252,
+      "sha256": "363a42a4e4ea8e6039758146d34efdd95cde2da81c665316cacc1869e0a805ed",
+      "upstream_git_blob_sha1": "67016e030cf0a741e250ba0267bd84461041db5f"
+    },
+    {
+      "upstream_path": "data/LICENSE",
+      "path": "data/raw/aqsoldb/data/LICENSE",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/LICENSE",
+      "bytes": 6555,
+      "sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+      "upstream_git_blob_sha1": "670154e3538863b2d9891fd5483160fbdfc89164"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "path": "data/raw/aqsoldb/LICENSE",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/LICENSE",
+      "bytes": 1075,
+      "sha256": "e59a80ed6d3fdb112be087a2b1d833607a9e61d40e09686435e628fa59be6ec2",
+      "upstream_git_blob_sha1": "de6b145f0bb75bb394f5bc055c5931cdcf982293"
+    },
+    {
+      "upstream_path": "README.md",
+      "path": "data/raw/aqsoldb/README.md",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/README.md",
+      "bytes": 5858,
+      "sha256": "b44a7cc192c794fc3d62eed41a49c540dfb0de59def4e8d89f31cf9c7a3c2c73",
+      "upstream_git_blob_sha1": "b95158c5fe11d00a2d16536670908d3554292810"
+    },
+    {
+      "upstream_path": "merge.py",
+      "path": "data/raw/aqsoldb/merge.py",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/merge.py",
+      "bytes": 6978,
+      "sha256": "1dce05622c9668e96ca70d9ffc3624d31ac912f2c5610f26118852edf9b195af",
+      "upstream_git_blob_sha1": "09ac0da57597be711e68eeb73cba925e47e9e60c"
+    },
+    {
+      "upstream_path": "data/dataset-A.csv",
+      "path": "data/raw/aqsoldb/data/dataset-A.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-A.csv",
+      "bytes": 1360360,
+      "sha256": "28955dfa8eede4d7d196b65bb50e74ea8be1d2a1fb01b6387dec7fb6ac9cf6d5",
+      "upstream_git_blob_sha1": "bee0914cf2b24bf2e02ebdba536ef56b7fc9fccf"
+    },
+    {
+      "upstream_path": "data/dataset-B.csv",
+      "path": "data/raw/aqsoldb/data/dataset-B.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-B.csv",
+      "bytes": 810613,
+      "sha256": "2dc0cdbc1c5a4ba0c34d5a993c6fee3fbc2fd1c52706cc89f631f8e8bdad3161",
+      "upstream_git_blob_sha1": "3372af0fa2f6a25c650ef86978176b98580066d4"
+    },
+    {
+      "upstream_path": "data/dataset-C.csv",
+      "path": "data/raw/aqsoldb/data/dataset-C.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-C.csv",
+      "bytes": 557269,
+      "sha256": "de54b2f73923c08cfdf61f9892394ccb5888ed99c98993601609068b84a1e077",
+      "upstream_git_blob_sha1": "74baaacd3f618f9094f6dc90dc1a78109b924ebe"
+    },
+    {
+      "upstream_path": "data/dataset-D.csv",
+      "path": "data/raw/aqsoldb/data/dataset-D.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-D.csv",
+      "bytes": 340366,
+      "sha256": "4852f28fa10b145933e570b2ba675841f1ff38de4cb571d51f032291f21e021a",
+      "upstream_git_blob_sha1": "5fec51479f24e91c9ce5625c50a0d17fa6d37b47"
+    },
+    {
+      "upstream_path": "data/dataset-E.csv",
+      "path": "data/raw/aqsoldb/data/dataset-E.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-E.csv",
+      "bytes": 203056,
+      "sha256": "a161d748b4cddda5e50af2a343c68867bb549ee4f76f038e55c0e49a831497d4",
+      "upstream_git_blob_sha1": "20a02e8fcdd4707a3ece04c2301dd5b5c9c40c69"
+    },
+    {
+      "upstream_path": "data/dataset-F.csv",
+      "path": "data/raw/aqsoldb/data/dataset-F.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-F.csv",
+      "bytes": 274758,
+      "sha256": "d1bd9c63d2171f4bea5f1b6f069c7aa0ab6dc9990254e9c6095faf5e7ab08ebc",
+      "upstream_git_blob_sha1": "da159a3d1c976c77f0391b2789d479ec1bb3d43a"
+    },
+    {
+      "upstream_path": "data/dataset-G.csv",
+      "path": "data/raw/aqsoldb/data/dataset-G.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-G.csv",
+      "bytes": 179024,
+      "sha256": "e3b80a24edb5528fe3a7c4a808b26045804c73680183f43c21afbec905158071",
+      "upstream_git_blob_sha1": "681a0d1a73e38bf70ea4db1e010386563faa626e"
+    },
+    {
+      "upstream_path": "data/dataset-H.csv",
+      "path": "data/raw/aqsoldb/data/dataset-H.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-H.csv",
+      "bytes": 87622,
+      "sha256": "e263186e2e4ef1bea21a01a0bf5bd4fbd5044a8205656f2a0e1fa3cd7c80bc96",
+      "upstream_git_blob_sha1": "09f8b40078032698366d01280aebd9116040c0fc"
+    },
+    {
+      "upstream_path": "data/dataset-I.csv",
+      "path": "data/raw/aqsoldb/data/dataset-I.csv",
+      "url": "https://raw.githubusercontent.com/mcsorkun/AqSolDB/8e02b548fd9a78778ff89a5aa9a460d1a289cc3a/data/dataset-I.csv",
+      "bytes": 19295,
+      "sha256": "20345e02c11acf35be79da4fb3fcb8b1aa927f828dcce448a18a08cc060a6806",
+      "upstream_git_blob_sha1": "768e5941953ca79fc00317814620933b3cd2070b"
+    },
+    {
+      "path": "data/raw/aqsoldb/datacite_metadata.json",
+      "bytes": 15435,
+      "sha256": "4351d75c75f9299e3be840711b010d2a0becfac26c023f3924ee7706b769f449",
+      "role": "dated_provenance_metadata_snapshot"
+    },
+    {
+      "path": "data/raw/aqsoldb/author_tree.json",
+      "bytes": 5551,
+      "sha256": "d4a5fa5348c472d955d004b7b6e642b851d72e1ea6c65b57b8de85129a9fb1e8",
+      "role": "dated_provenance_metadata_snapshot"
+    },
+    {
+      "path": "data/raw/aqsoldb/author_master_commit.json",
+      "bytes": 6761,
+      "sha256": "f56ed98ce55aaa3e015c4fc6f4294ea079f17725dcd9438af28e83d128bd006a",
+      "role": "dated_provenance_metadata_snapshot"
+    },
+    {
+      "path": "data/raw/aqsoldb/author_repo_metadata.json",
+      "bytes": 5260,
+      "sha256": "e8ad2f9ce35748823db64b43e9d79431a5db7f557a54edfec02fe15f7829a6be",
+      "role": "dated_provenance_metadata_snapshot"
+    }
+  ],
+  "acquisition_source": "author_GitHub_commit_not_Dataverse_file_export",
+  "dataset_declared_version": "1.0 from DOI registration metadata",
+  "dataverse_file_equivalence_verified": false,
+  "data_license": "CC0-1.0 verified in upstream data/LICENSE and DOI metadata",
+  "upstream_code_license": "MIT; original licence retained",
+  "full_article_cache": {
+    "path": "data/raw/snapshots/AQSOLDB2019.xml",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6687799/fullTextXML",
+    "sha256": "dfc7e69fb54a4d11b4e307a80e1d3506a85c5afeb24ac10d15d44d43f5244fd7",
+    "required_for_programmatic_audit": false,
+    "committed": false
+  }
+}

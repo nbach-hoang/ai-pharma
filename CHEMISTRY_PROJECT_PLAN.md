@@ -2,6 +2,8 @@
 
 **Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for current evidence. Steps 1.1–1.3 are complete; CP1 narrowed the study to three descriptive hydroxylation comparisons and deferred O-methylation. The [CP1 report](reports/checkpoints/CP1_report.md) and protocol v1.0 govern the next work. The proposal below is retained as the original rationale.
 
+Step 2.1 has since audited a fixed AqSolDB author snapshot and selected a provisional curation pool. CP2 remains in progress; the next action is step 2.2. No modelling dataset is approved yet.
+
 Revised recommendation for Ngoc Bach · 3 November 2026
 
 **Working title:** How do hydroxylation and O-methylation affect flavonoid solubility? A study combining chemical reasoning, experimental literature, and interpretable machine learning.

@@ -6,7 +6,7 @@ Study three within-source hydroxylation comparisons using reported flavonoid sat
 
 **Start here:** [checkpoint and implementation plan](CHECKPOINT_PLAN.md). This is the saved reference for progress, clarification, and verification.
 
-Current state: **CP1 complete with a narrower scope; steps 1.1–1.3 implemented.** The pilot contains 15 assessed measurements / 10 compounds. Twelve molecular reference graphs and five prospective pairs were checked; three comparisons are retained for descriptive use, with zero validated equilibrium pairs. No model has been trained. **Next: step 2.1, broad dataset audit.**
+Current state: **CP1 complete with a narrower scope; CP2 in progress; step 2.1 implemented.** The original pilot remains 15 assessed measurements / 10 compounds. The broad AqSolDB author snapshot contains 9,982 records, with 7,235 selected for further curation and zero approved model-ready records. No model has been trained. **Next: step 2.2, structure standardisation and traceable label handling.**
 
 ## Project references
 
@@ -14,8 +14,9 @@ Current state: **CP1 complete with a narrower scope; steps 1.1–1.3 implemented
 - [Evidence entry guide](docs/EVIDENCE_GUIDE.md)
 - [Initial source-access audit](docs/SOURCE_AUDIT.md)
 - [Step 1.2 literature review](docs/LITERATURE_REVIEW_STEP_1_2.md) and [source verification record](reports/literature_verification.json)
-- [Latest progress update for Melinda](reports/checkpoints/CP1_progress.md)
+- [Latest progress update for Melinda](reports/checkpoints/CP2_progress.md)
 - [Completed CP1 report](reports/checkpoints/CP1_report.md), [structure/comparison review](docs/STRUCTURE_REVIEW_STEP_1_3.md), and [annotated structures](reports/figures/CP1_hydroxylation_comparisons.png)
+- [Step 2.1 dataset audit](reports/aqsoldb_audit.md), [acquisition/selection details](docs/DATASET_AUDIT_STEP_2_1.md), and [third-party notices](THIRD_PARTY_NOTICES.md)
 - [Original chemistry rationale](CHEMISTRY_PROJECT_PLAN.md)
 
 ## Run the first implementation
@@ -63,13 +64,22 @@ python -m ai_pharma.review check
 
 This optional stage uses pinned RDKit 2026.3.6 and the committed PubChem property snapshots. The workspace already had that version installed. `python -m ai_pharma.review build` regenerates the molecular registry, pair tables and annotated figures, and applies the separate scientific-review overlay when rebuilding the working CSV. Original numerical transcriptions remain unchanged. Reference molecular identities do not certify the experimental solid form or hydrate/calibration mass basis. Core evidence/transcription commands still use only the standard library; molecular tests are explicitly skipped if RDKit is absent.
 
+## Broad dataset audit
+
+```powershell
+python -m ai_pharma.dataset build
+python -m ai_pharma.dataset check
+```
+
+This stage uses the pinned RDKit dependency above. The committed CC0 data snapshot and source notices support offline reproduction. The audit verifies original file hashes and source links, reports missing conditions and structure/label issues, and writes a provisional intake ID list. It does not standardise or repair raw structures, approve uniform intrinsic-solubility labels, or fit a model. See the dataset report for the distinction between 7,235 candidates and zero model-ready records.
+
 ## Layout
 
 | Location | Purpose |
 | --- | --- |
 | `CHECKPOINT_PLAN.md` | Checkpoints, ordered steps, completion evidence, and next action |
 | `config/` and `docs/` | Versioned study decisions and evidence instructions |
-| `data/raw/` | Future original source files and retrieval manifests |
+| `data/raw/` | Immutable dataset snapshot/manifests and the ignored original-paper cache |
 | `data/curation/` | Source registry and original measurement records |
 | `data/literature/` | Reviewed numerical transcription used to rebuild the pilot CSV |
 | `ai_pharma/` | Evidence validation, unit conversion, and audit command |

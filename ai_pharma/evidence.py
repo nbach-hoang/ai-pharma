@@ -95,7 +95,9 @@ def audit_project(root):
                  "data/structures/pubchem_manifest.json", "data/structures/identity_review.json",
                  "data/structures/verified_structures.json", "data/curation/measurement_reviews.json",
                  "data/curation/pair_review.json", "data/curation/cp1_decision.json",
-                 "data/curation/comparison_review.csv", "data/curation/case_study_holdout.csv"):
+                 "data/curation/comparison_review.csv", "data/curation/case_study_holdout.csv",
+                 "config/dataset_audit_policy.json", "data/raw/aqsoldb_manifest.json",
+                 "data/curation/aqsoldb_candidate_ids.csv"):
         if (root / name).exists():
             inputs[name] = root / name
     # Hash the actual input bytes, then ensure they did not change during the audit.
