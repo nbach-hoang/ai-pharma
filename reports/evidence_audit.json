@@ -1,0 +1,46 @@
+{
+  "study_id": "flavonoid-solubility",
+  "protocol_version": "0.1",
+  "protocol_status": "provisional_until_CP1_review",
+  "protocol_date": "2026-11-04",
+  "python_version": "3.14.6",
+  "input_sha256": {
+    "config/study_protocol.json": "e91307f2fa9f604733b96b75764c67c6c31f31b04240a3943b14a72485d34fca",
+    "data/curation/sources.csv": "0c5784140fe5233d8af692be3d4bed70354d9b5f96194b6adf4c8d61f8917df0",
+    "data/curation/measurements.csv": "b9c80b7f9995026bc4c702a9a803fbea3ca933d7efa6f243b940c2e1e4699cdf"
+  },
+  "counts": {
+    "registered_sources": 4,
+    "sources_by_access": {
+      "access_limited": 1,
+      "full_text": 1,
+      "search_preview": 2
+    },
+    "measurement_rows": 0,
+    "provisional_compound_ids": 0,
+    "ready_for_pair_review": 0,
+    "errors": 0,
+    "warnings": 3
+  },
+  "records": [],
+  "issues": [
+    {
+      "level": "warning",
+      "table": "sources",
+      "record_id": "ZHANG2017",
+      "message": "licence unverified; check before reuse or redistribution"
+    },
+    {
+      "level": "warning",
+      "table": "sources",
+      "record_id": "AQSOLDB_DATA",
+      "message": "licence unverified; check before reuse or redistribution"
+    },
+    {
+      "level": "warning",
+      "table": "measurements",
+      "record_id": "table",
+      "message": "No experimental measurements entered; this is an intake setup, not a dataset."
+    }
+  ]
+}
