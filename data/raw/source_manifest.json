@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "retrieved_on": "2026-11-04",
+  "policy": "Original papers cached locally and excluded from Git; metadata and extracted factual measurements are versioned. Retrieve only through permissible source access.",
+  "files": [
+    {
+      "source_id": "NG2005",
+      "path": "data/raw/snapshots/ZUO2005.pdf",
+      "url": "https://sites.ualberta.ca/~csps/JPPS8%281%29/Z.Zuo/flavones.pdf",
+      "sha256": "88114eb7631153b4dd65b49af12a2a14a10f1783625ebf98453ab6a3857ecff4",
+      "bytes": 906370,
+      "license": "unknown",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "TUNGJAI2008",
+      "path": "data/raw/snapshots/TUNGJAI2008.pdf",
+      "url": "https://benthamopenarchives.com/contents/pdf/TODDJ/TODDJ-2-10.pdf",
+      "sha256": "6f9ee5a343fdd705cdbd272f88cab0b1104a83dfe5870cb0a32e0fe6e5db183e",
+      "bytes": 2031144,
+      "license": "unknown",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "RAJHARD2021",
+      "path": "data/raw/snapshots/RAJHARD2021.pdf",
+      "url": "https://mdpi-res.com/d_attachment/processes/processes-09-01952/article_deploy/processes-09-01952-v2.pdf?version=1635861339",
+      "sha256": "8399111ed58efc6ba09bccb1eed5e856dff57d58ab6215c6c9f29a052b146bd0",
+      "bytes": 4629112,
+      "license": "CC-BY-4.0",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "ACACETIN2021",
+      "path": "data/raw/snapshots/ACACETIN2021.pdf",
+      "url": "https://mdpi-res.com/d_attachment/pharmaceutics/pharmaceutics-13-00175/article_deploy/pharmaceutics-13-00175.pdf",
+      "sha256": "3e1c43035c9c9694f46b5b79c1eb691b668cbc867d246f05f7da7f94496d8804",
+      "bytes": 1615204,
+      "license": "CC-BY-4.0",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "RASHIDINEJAD2023",
+      "path": "data/raw/snapshots/PROTEINS2023.pdf",
+      "url": "https://mdpi-res.com/d_attachment/molecules/molecules-28-03573/article_deploy/molecules-28-03573.pdf",
+      "sha256": "37a4803a78ea7aab80d16f9aa0a67d97362f1703ae81c9f015b5502b435a0e4d",
+      "bytes": 7373286,
+      "license": "CC-BY-4.0",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "ACACETIN2021",
+      "path": "data/raw/snapshots/ACACETIN2021.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7911516/fullTextXML",
+      "sha256": "6855de03025d99e20be5aa30c434b58180eea06f1699437ba6fa2f6a08e45756",
+      "bytes": 108665,
+      "license": "CC-BY-4.0",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "RASHIDINEJAD2023",
+      "path": "data/raw/snapshots/PROTEINS2023.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10147046/fullTextXML",
+      "sha256": "e53d884bb0acca7269960a73d1cef8953c369f7b194fb32219a5dfe414c6c163",
+      "bytes": 126919,
+      "license": "CC-BY-4.0",
+      "commit_full_text": false
+    },
+    {
+      "source_id": "JANGID2018",
+      "path": "data/raw/snapshots/MORIN2018.xml",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9084450/fullTextXML",
+      "sha256": "e82ef90fd05cd623ca94a4d50442ab3a6fea0dbcec07c51bcfa3b49ce52efb43",
+      "bytes": 64269,
+      "license": "unknown",
+      "commit_full_text": false
+    }
+  ]
+}

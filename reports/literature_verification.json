@@ -1,0 +1,61 @@
+{
+  "measurement_rows": 15,
+  "compound_ids": 10,
+  "CSV_matches_transcription": true,
+  "XML_source_cells_verified": 11,
+  "visually_reviewed_PDF_records": 4,
+  "XML_checks_unavailable": 0,
+  "scientific_pair_review": "pending_step_1.3",
+  "source_snapshots": [
+    {
+      "source_id": "NG2005",
+      "path": "data/raw/snapshots/ZUO2005.pdf",
+      "status": "verified"
+    },
+    {
+      "source_id": "TUNGJAI2008",
+      "path": "data/raw/snapshots/TUNGJAI2008.pdf",
+      "status": "verified"
+    },
+    {
+      "source_id": "RAJHARD2021",
+      "path": "data/raw/snapshots/RAJHARD2021.pdf",
+      "status": "verified"
+    },
+    {
+      "source_id": "ACACETIN2021",
+      "path": "data/raw/snapshots/ACACETIN2021.pdf",
+      "status": "verified"
+    },
+    {
+      "source_id": "RASHIDINEJAD2023",
+      "path": "data/raw/snapshots/PROTEINS2023.pdf",
+      "status": "verified"
+    },
+    {
+      "source_id": "ACACETIN2021",
+      "path": "data/raw/snapshots/ACACETIN2021.xml",
+      "status": "verified"
+    },
+    {
+      "source_id": "RASHIDINEJAD2023",
+      "path": "data/raw/snapshots/PROTEINS2023.xml",
+      "status": "verified"
+    },
+    {
+      "source_id": "JANGID2018",
+      "path": "data/raw/snapshots/MORIN2018.xml",
+      "status": "verified"
+    }
+  ],
+  "checked_on": "2026-11-04",
+  "visual_review": {
+    "source_id": "NG2005",
+    "PDF_pages": [
+      3,
+      5
+    ],
+    "records": 4,
+    "notes": "Original rendered Methods and Results pages read visually; distinct from automated XML checks."
+  }
+}

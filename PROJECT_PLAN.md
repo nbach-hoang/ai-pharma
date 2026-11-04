@@ -2,7 +2,7 @@
 
 **Current execution plan:** [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) tracks the active flavonoid-solubility study and its verified progress. The DPP-4 proposal below remains an earlier alternative.
 
-**Revised direction:** The current recommendation centres on chemistry: see [Chemistry-guided evaluation of natural-product solubility](D:/Researches/PythonProject/ai-pharma/CHEMISTRY_PROJECT_PLAN.md). The DPP-4 proposal below is retained as an earlier alternative.
+**Revised direction:** The current recommendation centres on chemistry: see [Chemistry-guided evaluation of natural-product solubility](CHEMISTRY_PROJECT_PLAN.md). The DPP-4 proposal below is retained as an earlier alternative.
 
 Prepared for Ngoc Bach · 3 November 2026
 

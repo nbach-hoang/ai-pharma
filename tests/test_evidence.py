@@ -24,7 +24,7 @@ class ConversionTests(unittest.TestCase):
 
     def test_mass_units_use_molar_mass(self):
         for unit, value in (("g/L", 1), ("mg/L", 1000),
-                            ("mg/mL", 1), ("ug/mL", 1000)):
+                            ("mg/mL", 1), ("ug/mL", 1000), ("ng/mL", 1000000)):
             with self.subTest(unit=unit):
                 self.assertAlmostEqual(to_log_molar(value, unit, 1000), -3)
 
@@ -134,6 +134,20 @@ class IntakeTests(unittest.TestCase):
     def test_blank_conditions_require_explicit_unknown_marker(self):
         self.measurement["pH"] = ""
         self.assertGreater(self.run_audit()["counts"]["errors"], 0)
+
+    def test_missing_mass_basis_retains_original_value_without_molar_label(self):
+        self.measurement.update(value="40.1", unit="ng/mL", molecular_weight_g_mol="unknown")
+        result = self.run_audit()
+        self.assertEqual(result["counts"]["errors"], 0)
+        self.assertIsNone(result["records"][0]["log_s_mol_l"])
+        self.assertEqual(result["counts"]["ready_for_pair_review"], 0)
+        self.assertTrue(any("conversion deferred" in x["message"] for x in result["issues"]))
+
+    def test_unknown_mass_basis_does_not_hide_invalid_concentration(self):
+        for value in ("0", "-1", "nan"):
+            with self.subTest(value=value):
+                self.measurement.update(value=value, unit="ng/mL", molecular_weight_g_mol="unknown")
+                self.assertGreater(self.run_audit()["counts"]["errors"], 0)
 
     def test_censored_and_approximate_values_never_produce_point_labels(self):
         for relation in ("<", "<=", ">", ">=", "~"):

@@ -20,7 +20,7 @@ One row per paper/dataset, with a stable unique `source_id`.
 
 ## Measurements: `data/curation/measurements.csv`
 
-One row per original measurement. The initial table contains headers only. Populate it in step 1.2; never insert illustrative test values here.
+One row per original measurement. Step 1.2 populated 15 records covering 10 provisional compound IDs. Never insert illustrative test values here. The reviewed transcription is `data/literature/pilot_extraction.json`; rebuild its CSV with `python -m ai_pharma.literature build`, or use `build --check` to detect unintended changes. Scientific and structure review remain pending step 1.3.
 
 | Field | Enter |
 | --- | --- |
@@ -39,10 +39,11 @@ A known temperature must be above absolute zero. No universal pH cutoff is impos
 
 ## Supported concentration units
 
-Accepted spelling is exact: `mol/L`, `mmol/L`, `umol/L`, `nmol/L`, `g/L`, `mg/L`, `mg/mL`, `ug/mL`, `log10(mol/L)`. Use ASCII `u` for micro. Preserve the source's displayed spelling in `review_notes` when normalising notation.
+Accepted spelling is exact: `mol/L`, `mmol/L`, `umol/L`, `nmol/L`, `g/L`, `mg/L`, `mg/mL`, `ug/mL`, `ng/mL`, `log10(mol/L)`. Use ASCII `u` for micro. Preserve the source's displayed spelling in `review_notes` when normalising notation.
 
 - Molar units: convert to mol/L, then take log10.
-- Mass units: first convert to g/L, divide by the corresponding molar mass in g/mol, then take log10. `1 mg/mL = 1 g/L`; `1 ug/mL = 0.001 g/L`.
+- Mass units: first convert to g/L, divide by the corresponding molar mass in g/mol, then take log10. `1 mg/mL = 1 g/L`; `1 ug/mL = 0.001 g/L`; `1 ng/mL = 0.000001 g/L`.
+- If the corresponding molar mass or mass basis is unverified, retain the original positive mass concentration, warn, and leave molar logS absent. Do not guess an anhydrous molecular mass for a hydrate. Invalid/nonpositive/nonfinite values remain errors.
 - An already logarithmic molar value remains logarithmic; negative logS values are valid.
 - Mole fractions, mass fractions, ambiguous `%`, and nonmolar logarithms are not automatically supported. Preserve the source, document the additional information required, and implement/verify the conversion before entering a point label.
 - Censored/approximate records remain in the audit without a converted point value. They are not silently changed into exact values.
@@ -59,3 +60,14 @@ Errors include broken references, malformed rows, duplicate record IDs, invalid 
 `ready_for_pair_review` requires a human-verified record and structure, accessible full source, an exact convertible primary-equilibrium value, and explicit conditions/method/form. It means ready for a **manual comparison review**, not scientifically matched, independent, or model-ready. Pending/excluded records never count toward that total. Unknown solid form can be retained in evidence but requires a documented later decision before a primary comparison.
 
 The JSON report includes all row-level issues and available logS conversions. The Markdown report gives counts and issues for review. Both record input hashes. No derived modelling dataset or checkpoint approval is produced. A zero-row intake can pass format checks, while `--require-reviewed` deliberately fails until at least one record is ready for manual pair review. CP1's full completion rules remain in `CHECKPOINT_PLAN.md`.
+
+## Original-file and transcription verification
+
+`data/raw/source_manifest.json` pins eight original PDF/XML files by URL, byte count and SHA-256. The full-text cache is local and excluded from Git; the registry's optional snapshot fields remain blank and point readers to this separate manifest in the notes. No new permission to redistribute an article is inferred from downloading it.
+
+```powershell
+python -m ai_pharma.literature snapshots --fetch
+python -m ai_pharma.literature verify --require-snapshots
+```
+
+Retrieval refuses changed bytes rather than silently replacing the pinned checksum. Strict verification checks all source hashes, the CSV against the reviewed transcription, and 11 numerical cells against the deposited article XML. Four Ng et al. values were checked visually in PDF pp.3 and 5; the command reports them separately. `verify` without `--require-snapshots` can check a fresh checkout's transcription without the cache, but explicitly reports unavailable XML checks. This is not original-source verification.

@@ -1,51 +1,54 @@
 # CP1 progress update for Melinda
 
-Prepared locally for Ngoc Bach, 4 November 2026. **Not sent.**
+Prepared locally for Ngoc Bach, 4 November 2026. **Not sent to Melinda.**
 
-## Project and current status
+The study investigates how hydroxylation and O-methylation relate to measured aqueous solubility of related flavonoids, then asks whether simple models reproduce those differences.
 
-The working study asks how hydroxylation and O-methylation relate to measured aqueous solubility of related flavonoids, and whether simple models reproduce those differences. The chemistry-focused proposal is the active direction; the earlier DPP-4 proposal is retained separately.
+**Steps 1.1 and 1.2 are complete; CP1 remains in progress.** Next is structure verification and comparison review (1.3). The [checkpoint plan](../../CHECKPOINT_PLAN.md) remains the scope and verification reference. The [step 1.1 report](CP1_step_1_1.md) preserves the earlier zero-data baseline.
 
-The project now has six checkpoints: evidence feasibility, dataset curation, predictive evaluation, chemical case studies, a focused natural-product pilot, and the final research package. The authoritative plan and ordered implementation steps are in [CHECKPOINT_PLAN.md](../../CHECKPOINT_PLAN.md).
+## Work completed in step 1.2
 
-**Step 1.1 is complete. CP1 remains in progress.** No experimental solubility values have been extracted, models trained, or laboratory measurements performed.
+Five core full-text experimental/method papers were reviewed. Four supplied **15 original measurement records covering 10 provisional compound IDs**. Each record retains its original unit, medium, source location and available uncertainty. These include seven aglycones or an aglycone hydrate and three contextual flavonoids, not ten condition-matched aglycones.
 
-## Completed work
+The [literature review](../../docs/LITERATURE_REVIEW_STEP_1_2.md) documents methods, exact locations, exclusions and unresolved issues. The [pilot CSV](../../data/curation/measurements.csv) can be rebuilt from the versioned numerical transcription. Eight original PDF/XML files are cached locally with pinned hashes; full papers are excluded from Git.
 
-- Wrote a provisional [study protocol](../../docs/STUDY_PROTOCOL.md) with a defined question, separate equilibrium/kinetic endpoints, explicit measurement conditions, and a decision process for narrowing scope if comparable data are sparse.
-- Established [source](../../data/curation/sources.csv) and [measurement](../../data/curation/measurements.csv) tables with source locations, original units, conditions and review flags.
-- Implemented an offline checker for traceability, table shape, numerical validity, conversion to log molar concentration and optional source-file checksums. It records missing conditions and does not turn censored values into exact labels.
-- Performed an initial [source-access check](../../docs/SOURCE_AUDIT.md). Some publisher/dataset routes returned access barriers; these limits are recorded explicitly.
+## Verification
 
-## Evidence and verification
-
-| Item | Observed state |
+| Check | Result |
 | --- | --- |
-| Sources registered | 4 |
-| Access states | 1 full paper accessible; 2 publisher search previews; 1 dataset page access limited |
-| Experimental measurement rows | 0 |
-| Reviewed chemical comparisons | 0 |
-| Trained models | 0 |
-| Automated verification | 33 tests passed on Python 3.14.6 |
-| Default intake audit | Exit 0; 0 input errors; 3 warnings: two unknown source licences and no experimental measurements |
-| Guard requiring reviewed evidence | Expected exit 1 confirmed; empty evidence cannot satisfy it |
+| Tests | 43 passed on Python 3.14.6 |
+| Registered sources | 11: 8 full texts accessible, 2 previews, 1 dataset page access limited |
+| Pilot | 15 records / 10 provisional compound IDs |
+| Original XML cells | 11 checked against cached source tables |
+| Original PDF records | 4 checked visually against Ng et al. pp.3 and 5 |
+| Original-file hashes | All 8 matched the manifest |
+| Default intake audit | 0 input errors; 66 warnings about unresolved evidence/review issues |
+| Molar conversions | 4 arithmetic conversions; 11 mass-concentration records retained without guessed molar labels |
+| Scientific/structure approval | 0 records approved; guard requiring reviewed evidence still fails intentionally |
+| Models trained / new experiments | 0 / 0 |
 
-The [generated intake audit](../evidence_audit.md) and [machine-readable audit](../evidence_audit.json) record counts and input checksums. A passing software check is not a scientific result or proof that two measurements are comparable. Tests use synthetic fixtures outside the research evidence tables.
+The 66 warnings comprise six unverified source licences, 15 pending measurement reviews, 15 pending structure reviews, 15 records with unresolved conditions/forms, 11 deferred mass conversions, and four unspecified-endpoint records. These are disclosed limitations, not accepted training labels.
 
-Verification commands, run from the project folder:
+See the [intake audit](../evidence_audit.md), [machine-readable audit](../evidence_audit.json), and [source verification record](../literature_verification.json). Software checks establish transcription/input integrity; they do not establish chemical comparability.
+
+## Findings for the next review
+
+- Within-study apigenin/luteolin and chrysin/baicalein comparisons are leads; pH/solid-form documentation and degradation need review.
+- The morin paper conflicts between 37 C in Methods and room temperature in Results. Temperature is left unknown; its tris table/prose mean difference is also flagged.
+- Hydrate/calibration mass bases require verification before converting mass concentrations to molar solubility.
+- Formulation arms, cytotoxicity values, qualitative aggregation, ambiguous peak-area tables and starting solution loads were excluded from solubility labels.
+- A matched O-methylation pair and kaempferol/quercetin comparison are not established. Cross-paper acacetin/apigenin data do not settle an O-methylation effect.
+
+**Next: step 1.3.** Verify structures, review prospective comparisons under actual conditions, and decide whether to proceed or narrow the scope. No model training or candidate ranking should be inferred from this pilot.
+
+Reproduce from the project folder:
 
 ```powershell
-& 'D:\Researches\PythonProject\.venv\Scripts\python.exe' -m unittest discover -s tests -v
-& 'D:\Researches\PythonProject\.venv\Scripts\python.exe' -m ai_pharma audit --require-reviewed
-& 'D:\Researches\PythonProject\.venv\Scripts\python.exe' -m ai_pharma audit
+python -m unittest discover -s tests -v
+python -m ai_pharma.literature build --check
+python -m ai_pharma.literature snapshots --fetch
+python -m ai_pharma.literature verify --require-snapshots
+python -m ai_pharma audit
 ```
 
-The middle command intentionally returns 1 at this stage; the final command restores the saved default audit. The Windows `python` command resolved to an unusable app alias in this session, so verification used the existing interpreter above. No new dependencies were installed.
-
-## Next work and decision needed at CP1
-
-**Step 1.2:** read 3–5 original experimental/method papers and extract approximately 10–20 compounds where original measurements and conditions can be traced. Start by investigating apigenin/luteolin and kaempferol/quercetin; select an O-methylation comparison only after suitable primary data are found.
-
-**Step 1.3:** verify the structures and review at least three prospective comparisons, then decide whether to proceed with this scope or narrow it. The numerical targets are planning aims, not evidence already obtained. If matched-condition data are inadequate, a smaller chemical case study is an acceptable outcome.
-
-A useful discussion point for Melinda is whether these comparisons and a later controlled-solubility experiment fit the available research setting. No approval or experimental access has been assumed.
+Retrieve original files only through permissible access; changed file hashes require review. Tests and transcription checks can run without downloading papers. This machine used the existing interpreter at `D:\Researches\PythonProject\.venv\Scripts\python.exe` because the `python` app alias was unusable. Runtime commands need only the Python standard library; initial PDF inspection used the existing PyMuPDF installation.

@@ -1,0 +1,304 @@
+{
+  "version": "1.0",
+  "prepared_on": "2026-11-04",
+  "status": "numerical_transcription_checked_scientific_review_pending",
+  "defaults": {
+    "structure_smiles": "unknown",
+    "structure_status": "pending",
+    "relation": "=",
+    "molecular_weight_g_mol": "unknown",
+    "solid_form": "unknown",
+    "review_status": "pending"
+  },
+  "studies": [
+    {
+      "source_id": "NG2005",
+      "citation": "Ng SP et al. Evaluation of the first-pass glucuronidation of selected flavones in gut by Caco-2 monolayer model. J Pharm Pharmaceut Sci 8(1):1-9 (2005); online 20 Dec 2004.",
+      "defaults": {
+        "endpoint": "total_equilibrium",
+        "unit": "umol/L",
+        "solvent": "PBS+ (PBS tablet in 200 mL deionised water; 90 uL 2 M CaCl2; 80 uL 1 M MgCl2)",
+        "pH": "unknown",
+        "temperature_C": "37",
+        "method": "Excess solid; vortex/sonication; 24 h water bath; centrifugation; 0.45 um cellulose acetate filtration; RP-HPLC"
+      },
+      "records": [
+        {
+          "measurement": {
+            "measurement_id": "NG2005_APIGENIN",
+            "compound_id": "apigenin",
+            "compound_name": "apigenin",
+            "source_locator": "PDF p.5 Results: Solubility and stability test; apigenin result; Methods pp.2-3",
+            "value": "3.27",
+            "review_notes": "Reported 3.27 +/- 0.06 uM; three mixtures in Methods; +/- statistic not explicitly named in the result paragraph. Operational saturation after 24 h; source also reports degradation during a separate 6 h stability test. Do not equate remaining intact compound with validated intrinsic equilibrium solubility. Solubility paragraph does not restate pH; PBS+ pH 7.4 is stated for stability/transport. Structure and solid form unverified; numerical transcription checked visually against PDF pp.3 and 5."
+          },
+          "verification": "visual_PDF_review"
+        },
+        {
+          "measurement": {
+            "measurement_id": "NG2005_BAICALEIN",
+            "compound_id": "baicalein",
+            "compound_name": "baicalein",
+            "source_locator": "PDF p.5 Results: Solubility and stability test; baicalein result; Methods pp.2-3",
+            "value": "27.42",
+            "review_notes": "Reported 27.42 +/- 0.21 uM; three mixtures in Methods; +/- statistic not explicitly named in the result paragraph. Operational saturation after 24 h; source also reports degradation during a separate 6 h stability test. Do not equate remaining intact compound with validated intrinsic equilibrium solubility. Solubility paragraph does not restate pH; PBS+ pH 7.4 is stated for stability/transport. Structure and solid form unverified; numerical transcription checked visually against PDF pp.3 and 5."
+          },
+          "verification": "visual_PDF_review"
+        },
+        {
+          "measurement": {
+            "measurement_id": "NG2005_CHRYSIN",
+            "compound_id": "chrysin",
+            "compound_name": "chrysin",
+            "source_locator": "PDF p.5 Results: Solubility and stability test; chrysin result; Methods pp.2-3",
+            "value": "4.34",
+            "review_notes": "Reported 4.34 +/- 0.12 uM; three mixtures in Methods; +/- statistic not explicitly named in the result paragraph. Operational saturation after 24 h; source also reports degradation during a separate 6 h stability test. Do not equate remaining intact compound with validated intrinsic equilibrium solubility. Solubility paragraph does not restate pH; PBS+ pH 7.4 is stated for stability/transport. Structure and solid form unverified; numerical transcription checked visually against PDF pp.3 and 5."
+          },
+          "verification": "visual_PDF_review"
+        },
+        {
+          "measurement": {
+            "measurement_id": "NG2005_LUTEOLIN",
+            "compound_id": "luteolin",
+            "compound_name": "luteolin",
+            "source_locator": "PDF p.5 Results: Solubility and stability test; luteolin result; Methods pp.2-3",
+            "value": "59.95",
+            "review_notes": "Reported 59.95 +/- 1.89 uM; three mixtures in Methods; +/- statistic not explicitly named in the result paragraph. Operational saturation after 24 h; source also reports degradation during a separate 6 h stability test. Do not equate remaining intact compound with validated intrinsic equilibrium solubility. Solubility paragraph does not restate pH; PBS+ pH 7.4 is stated for stability/transport. Structure and solid form unverified; numerical transcription checked visually against PDF pp.3 and 5."
+          },
+          "verification": "visual_PDF_review"
+        }
+      ]
+    },
+    {
+      "source_id": "ACACETIN2021",
+      "citation": "Han DG et al. Pharmaceutics 13(2):175 (2021), DOI 10.3390/pharmaceutics13020175.",
+      "defaults": {
+        "compound_id": "acacetin",
+        "compound_name": "acacetin",
+        "endpoint": "total_equilibrium",
+        "unit": "ng/mL",
+        "temperature_C": "37",
+        "method": "Excess solid in 1.5 mL medium; 48 h at 500 rpm; 16000 g 5 min; 0.20 um filtration; LC-MS/MS"
+      },
+      "records": [
+        {
+          "measurement": {
+            "measurement_id": "ACACETIN2021_WATER",
+            "source_locator": "Table 2 PDF p.7 / XML pharmaceutics-13-00175-t002; Solubility row: Water; Methods Section 2.3",
+            "value": "40.1",
+            "solvent": "water",
+            "pH": "unknown",
+            "review_notes": "Reported 40.1 +/- 7.3 ng/mL; n=3. Preserve original ng/mL. Molecular mass/batch basis not yet verified; defer molar conversion. Source Section 3.3 warns degradation may underestimate observed equilibrium solubility. SGF/SIF values not included because those media contain pepsin or bile salt/pancreatin. Structure and solid form review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/ACACETIN2021.xml",
+            "table_id": "pharmaceutics-13-00175-t002",
+            "row_label": "Water",
+            "label_column": 1,
+            "value_column": 2,
+            "display_value": "40.1 ± 7.3"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "ACACETIN2021_PH74",
+            "source_locator": "Table 2 PDF p.7 / XML pharmaceutics-13-00175-t002; Solubility row: pH 7.4 phosphate buffer; Methods Section 2.3",
+            "value": "12.1",
+            "solvent": "phosphate buffer pH 7.4; concentration unknown",
+            "pH": "7.4",
+            "review_notes": "Reported 12.1 +/- 1.1 ng/mL; n=3. Preserve original ng/mL. Molecular mass/batch basis not yet verified; defer molar conversion. Source Section 3.3 warns degradation may underestimate observed equilibrium solubility. SGF/SIF values not included because those media contain pepsin or bile salt/pancreatin. Structure and solid form review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/ACACETIN2021.xml",
+            "table_id": "pharmaceutics-13-00175-t002",
+            "row_label": "pH 7.4 phosphate buffer",
+            "label_column": 1,
+            "value_column": 2,
+            "display_value": "12.1 ± 1.1"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "RASHIDINEJAD2023",
+      "citation": "Rashidinejad A et al. Molecules 28(8):3573 (2023), DOI 10.3390/molecules28083573.",
+      "defaults": {
+        "endpoint": "unspecified",
+        "unit": "mg/L",
+        "solvent": "10 mM NaH2PO4 phosphate buffer pH 7.0 (Sections 3.6-3.7)",
+        "pH": "7.0",
+        "temperature_C": "25",
+        "method": "Untreated commercial powder; 24 h stirring 300 rpm; 3000 g at 20 C 10 min; 0.45 um filtration; ethanol dilution 1:4; HPLC"
+      },
+      "records": [
+        {
+          "measurement": {
+            "measurement_id": "RASH2023_RUTIN",
+            "compound_id": "rutin",
+            "compound_name": "rutin",
+            "source_locator": "Table 1 PDF p.11 / XML molecules-28-03573-t001; rutin; Solubility (Untreated) column; footnote a and Sections 3.6-3.7",
+            "value": "110",
+            "review_notes": "Original table value 110 mg/L (footnote a: pH 7.0 and 25 C). No per-cell uncertainty in Table 1; do not manufacture SD from plotted bars. Only untreated controls retained; co-precipitates and curcumin excluded. A 24 h extraction is described but excess-solid/plateau validation is not established here, so endpoint remains unspecified. Contextual glycoside. Table footnote c: commercial trihydrate; exact batch/mass basis not independently verified. Molar conversion and structure review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/PROTEINS2023.xml",
+            "table_id": "molecules-28-03573-t001",
+            "row_label": "Rutin b,c",
+            "value_column": 2,
+            "display_value": "110"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "RASH2023_NARINGENIN",
+            "compound_id": "naringenin",
+            "compound_name": "naringenin",
+            "source_locator": "Table 1 PDF p.11 / XML molecules-28-03573-t001; naringenin; Solubility (Untreated) column; footnote a and Sections 3.6-3.7",
+            "value": "2",
+            "review_notes": "Original table value 2 mg/L (footnote a: pH 7.0 and 25 C). No per-cell uncertainty in Table 1; do not manufacture SD from plotted bars. Only untreated controls retained; co-precipitates and curcumin excluded. A 24 h extraction is described but excess-solid/plateau validation is not established here, so endpoint remains unspecified. Aglycone; stereochemical identity and solid form not independently verified. Molar conversion and structure review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/PROTEINS2023.xml",
+            "table_id": "molecules-28-03573-t001",
+            "row_label": "Naringenin",
+            "value_column": 2,
+            "display_value": "2"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "RASH2023_CATECHIN",
+            "compound_id": "catechin",
+            "compound_name": "(+)-catechin",
+            "source_locator": "Table 1 PDF p.11 / XML molecules-28-03573-t001; (+)-catechin; Solubility (Untreated) column; footnote a and Sections 3.6-3.7",
+            "value": "1.5",
+            "review_notes": "Original table value 1.5 mg/L (footnote a: pH 7.0 and 25 C). No per-cell uncertainty in Table 1; do not manufacture SD from plotted bars. Only untreated controls retained; co-precipitates and curcumin excluded. A 24 h extraction is described but excess-solid/plateau validation is not established here, so endpoint remains unspecified. Contextual flavan-3-ol. Table footnote e: commercial monohydrate; exact batch/mass basis not independently verified. Molar conversion and structure review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/PROTEINS2023.xml",
+            "table_id": "molecules-28-03573-t001",
+            "row_label": "Catechin e",
+            "value_column": 2,
+            "display_value": "1.5"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "RASH2023_HESPERIDIN",
+            "compound_id": "hesperidin",
+            "compound_name": "hesperidin",
+            "source_locator": "Table 1 PDF p.11 / XML molecules-28-03573-t001; hesperidin; Solubility (Untreated) column; footnote a and Sections 3.6-3.7",
+            "value": "2",
+            "review_notes": "Original table value 2 mg/L (footnote a: pH 7.0 and 25 C). No per-cell uncertainty in Table 1; do not manufacture SD from plotted bars. Only untreated controls retained; co-precipitates and curcumin excluded. A 24 h extraction is described but excess-solid/plateau validation is not established here, so endpoint remains unspecified. Contextual glycoside; solid form not independently verified. Molar conversion and structure review pending."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/PROTEINS2023.xml",
+            "table_id": "molecules-28-03573-t001",
+            "row_label": "Hesperidin b",
+            "value_column": 2,
+            "display_value": "2"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "JANGID2018",
+      "citation": "Jangid AK et al. RSC Advances 8:28836-28842 (2018), DOI 10.1039/C8RA04139C.",
+      "defaults": {
+        "compound_id": "morin_hydrate",
+        "compound_name": "morin hydrate",
+        "endpoint": "total_equilibrium",
+        "unit": "ug/mL",
+        "temperature_C": "unknown",
+        "method": "Excess morin hydrate; 10 mL aqueous medium; orbital shaking 12 h; 0.22 um filtration; HPLC"
+      },
+      "records": [
+        {
+          "measurement": {
+            "measurement_id": "JANGID2018_HCL",
+            "source_locator": "Table 1 / Europe PMC XML tab1; row 0.1 N hydrochloric acid; Methods pH-dependent solubility of MH and Results Solubility study of MH",
+            "value": "32.69",
+            "pH": "1.2",
+            "solvent": "0.1 N hydrochloric acid",
+            "review_notes": "Reported 32.69 +/- 1.63 ug/mL; experiments triplicate and mean +/- SD per Statistical analysis. Unresolved temperature conflict: Methods says 37 C for 12 h, Results calls Table 1 room temperature. Temperature intentionally unknown; no silent choice. Hydrate stoichiometry and calibration mass basis unverified, so molar conversion deferred. Retain condition-specific rows; do not average media."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/MORIN2018.xml",
+            "table_id": "tab1",
+            "row_label": "0.1 N hydrochloric acid",
+            "value_column": 2,
+            "display_value": "32.69 ± 1.63"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "JANGID2018_ACETATE",
+            "source_locator": "Table 1 / Europe PMC XML tab1; row Sodium acetate buffer, pH 5.0; Methods pH-dependent solubility of MH and Results Solubility study of MH",
+            "value": "14.88",
+            "pH": "5.0",
+            "solvent": "sodium acetate buffer pH 5.0; concentration unknown",
+            "review_notes": "Reported 14.88 +/- 2.43 ug/mL; experiments triplicate and mean +/- SD per Statistical analysis. Unresolved temperature conflict: Methods says 37 C for 12 h, Results calls Table 1 room temperature. Temperature intentionally unknown; no silent choice. Hydrate stoichiometry and calibration mass basis unverified, so molar conversion deferred. Retain condition-specific rows; do not average media."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/MORIN2018.xml",
+            "table_id": "tab1",
+            "row_label": "Sodium acetate buffer, pH 5.0",
+            "value_column": 2,
+            "display_value": "14.88 ± 2.43"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "JANGID2018_WATER",
+            "source_locator": "Table 1 / Europe PMC XML tab1; row Distilled water, pH 7.0; Methods pH-dependent solubility of MH and Results Solubility study of MH",
+            "value": "28.72",
+            "pH": "7.0",
+            "solvent": "double-distilled water pH 7.0",
+            "review_notes": "Reported 28.72 +/- 0.97 ug/mL; experiments triplicate and mean +/- SD per Statistical analysis. Unresolved temperature conflict: Methods says 37 C for 12 h, Results calls Table 1 room temperature. Temperature intentionally unknown; no silent choice. Hydrate stoichiometry and calibration mass basis unverified, so molar conversion deferred. Retain condition-specific rows; do not average media."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/MORIN2018.xml",
+            "table_id": "tab1",
+            "row_label": "Distilled water, pH 7.0",
+            "value_column": 2,
+            "display_value": "28.72 ± 0.97"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "JANGID2018_PBS",
+            "source_locator": "Table 1 / Europe PMC XML tab1; row Phosphate buffer saline, pH 7.4; Methods pH-dependent solubility of MH and Results Solubility study of MH",
+            "value": "54.86",
+            "pH": "7.4",
+            "solvent": "phosphate buffered saline pH 7.4; composition unknown",
+            "review_notes": "Reported 54.86 +/- 2.05 ug/mL; experiments triplicate and mean +/- SD per Statistical analysis. Unresolved temperature conflict: Methods says 37 C for 12 h, Results calls Table 1 room temperature. Temperature intentionally unknown; no silent choice. Hydrate stoichiometry and calibration mass basis unverified, so molar conversion deferred. Retain condition-specific rows; do not average media."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/MORIN2018.xml",
+            "table_id": "tab1",
+            "row_label": "Phosphate buffer saline, pH 7.4",
+            "value_column": 2,
+            "display_value": "54.86 ± 2.05"
+          }
+        },
+        {
+          "measurement": {
+            "measurement_id": "JANGID2018_TRIS",
+            "source_locator": "Table 1 / Europe PMC XML tab1; row Tris base buffer, pH 9.0; Methods pH-dependent solubility of MH and Results Solubility study of MH",
+            "value": "505.09",
+            "pH": "9.0",
+            "solvent": "tris base buffer pH 9.0; concentration unknown",
+            "review_notes": "Reported 505.09 +/- 14.61 ug/mL; experiments triplicate and mean +/- SD per Statistical analysis. Unresolved temperature conflict: Methods says 37 C for 12 h, Results calls Table 1 room temperature. Temperature intentionally unknown; no silent choice. Hydrate stoichiometry and calibration mass basis unverified, so molar conversion deferred. Retain condition-specific rows; do not average media. Results prose gives 505.9 whereas Table 1 gives 505.09; retained table value and flagged discrepancy."
+          },
+          "source_check": {
+            "snapshot_path": "data/raw/snapshots/MORIN2018.xml",
+            "table_id": "tab1",
+            "row_label": "Tris base buffer, pH 9.0",
+            "value_column": 2,
+            "display_value": "505.09 ± 14.61"
+          }
+        }
+      ]
+    }
+  ]
+}

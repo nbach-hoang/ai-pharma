@@ -1,6 +1,6 @@
 # Chemistry-guided evaluation of natural-product solubility
 
-**Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for the authoritative checkpoints, implementation steps and current evidence. Step 1.1 was implemented on 4 November 2026; CP1 remains in progress. The proposal below is retained as the original rationale.
+**Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for the authoritative checkpoints, implementation steps and current evidence. Steps 1.1 and 1.2 were implemented on 4 November 2026; CP1 remains in progress. The proposal below is retained as the original rationale.
 
 Revised recommendation for Ngoc Bach · 3 November 2026
 

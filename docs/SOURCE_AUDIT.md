@@ -1,5 +1,7 @@
 # Initial source-access audit
 
+**Historical baseline:** this file records step 1.1. Step 1.2 subsequently obtained eight original PDF/XML files and transcribed 15 measurements / 10 compound IDs. See [the current literature review](LITERATURE_REVIEW_STEP_1_2.md), [source registry](../data/curation/sources.csv), and [snapshot manifest](../data/raw/source_manifest.json) for the updated evidence. The access limits below are not current dataset counts.
+
 Checked 4 November 2026 using primary publisher/repository records. This is a preliminary discovery/access check, not completed literature review or numerical extraction. No experimental values or compound structures were extracted.
 
 | Registry ID | Evidence accessible in this session | Implication and next action |

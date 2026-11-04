@@ -1,6 +1,8 @@
-# Study protocol v0.1
+# Study protocol v0.2
 
 Prepared 4 November 2026. **Provisional:** feasibility, comparison selection and the modelling endpoint will be reviewed at CP1. The numerical evaluation criteria are deliberately not yet set; they must be frozen at step 3.3 before test evaluation. No model or experiment has been run.
+
+Step 1.2 produced a [15-record, 10-compound pilot](LITERATURE_REVIEW_STEP_1_2.md). Version 0.2 documents retention of unconverted mass measurements and unresolved source contradictions; it does not freeze the question or establish comparable pairs.
 
 ## Question and intended result
 
@@ -17,6 +19,7 @@ The intended result is three evidence-linked chemical comparisons, an honest pre
 - Record pH, temperature, analytical/equilibration method, solid form, and available experimental uncertainty. Put unreported information explicitly as `unknown`; do not assume 25 °C, pH 7, or a neutral species.
 - Compare compounds only after human review of structures, endpoint, solvent/buffer, pH, temperature, method, solid form and uncertainty. A shared paper does not guarantee matched conditions. No automatic pH/temperature tolerance has been selected.
 - Do not average repeated values from different conditions or forms. Keep conflicting and censored values traceable. The first checker normalises exact point concentrations only.
+- Retain an original mass concentration even when the hydrate/batch/calibration mass basis is unverified, but withhold molar logS until that basis is checked. Never invent conditions to resolve contradictory source statements; record the conflict and leave the field unknown.
 - Treat predicted values as predictions in a separate future output. They must never enter the experimental intake table as labels.
 
 The need to distinguish measurement types and conditions is supported by the primary [solubility-curation study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8894363/). The exact inclusion rules here are this project's provisional choices, not rules copied from that study.

@@ -23,7 +23,7 @@ MEASUREMENT_FIELDS = (
     "method", "solid_form", "review_status", "review_notes",
 )
 MOLAR_FACTORS = {"mol/L": 1, "mmol/L": 1e-3, "umol/L": 1e-6, "nmol/L": 1e-9}
-MASS_FACTORS = {"g/L": 1, "mg/L": 1e-3, "mg/mL": 1, "ug/mL": 1e-3}
+MASS_FACTORS = {"g/L": 1, "mg/L": 1e-3, "mg/mL": 1, "ug/mL": 1e-3, "ng/mL": 1e-6}
 LOG_UNIT = "log10(mol/L)"
 UNITS = set(MOLAR_FACTORS) | set(MASS_FACTORS) | {LOG_UNIT}
 ENDPOINTS = {"intrinsic_equilibrium", "total_equilibrium", "kinetic", "unspecified"}
@@ -91,6 +91,9 @@ def audit_project(root):
         "sources": root / "data/curation/sources.csv",
         "measurements": root / "data/curation/measurements.csv",
     }
+    for name in ("data/literature/pilot_extraction.json", "data/raw/source_manifest.json"):
+        if (root / name).exists():
+            inputs[name] = root / name
     # Hash the actual input bytes, then ensure they did not change during the audit.
     input_hashes = {path.relative_to(root).as_posix(): checksum(path) for path in inputs.values()}
     protocol = json.loads(inputs["protocol"].read_text(encoding="utf-8-sig"))
@@ -214,10 +217,21 @@ def audit_project(root):
         try:
             if row["relation"] not in {"=", "<", "<=", ">", ">=", "~"}:
                 raise ValueError("invalid relation")
-            converted = to_log_molar(row["value"], row["unit"], row["molecular_weight_g_mol"])
-            if row["relation"] == "=":
-                log_s = converted
+            # Missing mass basis is an evidence limitation, not permission to guess
+            # an anhydrous molar mass for a hydrate or unspecified batch.
+            value = finite_number(row["value"], "value")
+            if row["unit"] not in UNITS:
+                raise ValueError(f"unsupported unit: {row['unit']}")
+            if row["unit"] != LOG_UNIT and value <= 0:
+                raise ValueError("concentration must be positive")
+            if row["unit"] in MASS_FACTORS and missing(row["molecular_weight_g_mol"]):
+                issue("warning", "measurements", record_id,
+                      "mass concentration retained; molar conversion deferred until molecular mass/basis is verified")
             else:
+                converted = to_log_molar(value, row["unit"], row["molecular_weight_g_mol"])
+                if row["relation"] == "=":
+                    log_s = converted
+            if row["relation"] != "=":
                 issue("warning", "measurements", record_id, "censored/approximate value; no exact point label produced")
         except ValueError as exc:
             issue("error", "measurements", record_id, str(exc))
@@ -247,6 +261,7 @@ def audit_project(root):
         "measurement_rows": len(measurements),
         "provisional_compound_ids": len({row["compound_id"] for row in measurements if not missing(row["compound_id"])}),
         "ready_for_pair_review": sum(record["ready_for_pair_review"] for record in records),
+        "molar_point_conversions": sum(record["log_s_mol_l"] is not None for record in records),
         "errors": sum(item["level"] == "error" for item in issues),
         "warnings": sum(item["level"] == "warning" for item in issues),
     }
@@ -292,8 +307,8 @@ def main(argv=None):
             result["counts"]["errors"] += 1
         output = args.root / "reports"
         output.mkdir(parents=True, exist_ok=True)
-        (output / "evidence_audit.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-        (output / "evidence_audit.md").write_text(markdown_report(result), encoding="utf-8")
+        (output / "evidence_audit.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+        (output / "evidence_audit.md").write_text(markdown_report(result), encoding="utf-8", newline="\n")
     except (OSError, ValueError, csv.Error) as exc:
         print(f"Audit could not run: {exc}")
         return 2
