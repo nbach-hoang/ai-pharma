@@ -2,6 +2,8 @@
 
 Prepared locally for Ngoc Bach, 4 November 2026. **Not sent to Melinda.**
 
+Project repository: [nbach-hoang/ai-pharma](https://github.com/nbach-hoang/ai-pharma) (private). Publishing project progress does not send this report to Melinda or grant her access.
+
 The study investigates how hydroxylation and O-methylation relate to measured aqueous solubility of related flavonoids, then asks whether simple models reproduce those differences.
 
 **Steps 1.1 and 1.2 are complete; CP1 remains in progress.** Next is structure verification and comparison review (1.3). The [checkpoint plan](../../CHECKPOINT_PLAN.md) remains the scope and verification reference. The [step 1.1 report](CP1_step_1_1.md) preserves the earlier zero-data baseline.

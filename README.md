@@ -1,5 +1,7 @@
 # AI pharma: flavonoid solubility
 
+[Private GitHub repository](https://github.com/nbach-hoang/ai-pharma)
+
 Investigate how hydroxylation and O-methylation relate to measured aqueous solubility of related flavonoids, then evaluate whether simple models reproduce those comparisons.
 
 **Start here:** [checkpoint and implementation plan](CHECKPOINT_PLAN.md). This is the saved reference for progress, clarification, and verification.

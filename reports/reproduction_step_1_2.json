@@ -1,0 +1,17 @@
+{
+  "checked_on": "2026-11-04",
+  "implementation_commit": "9f35057f2bc2f6f332762eb03b6cedaa0c20d632",
+  "verification_method": "Exported the committed Git tree into an isolated directory inside .local; no ignored raw-paper cache copied.",
+  "tests": {
+    "run": 43,
+    "failures": 0,
+    "errors": 0,
+    "python_version": "3.14.6"
+  },
+  "transcription_build_check": "passed",
+  "saved_input_hashes_match_exported_files": true,
+  "raw_papers_absent_from_export": true,
+  "original_source_verification": "See literature_verification.json for the separate local source checks.",
+  "repository": "https://github.com/nbach-hoang/ai-pharma",
+  "visibility": "private"
+}

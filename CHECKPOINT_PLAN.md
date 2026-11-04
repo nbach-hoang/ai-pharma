@@ -10,6 +10,8 @@ The active direction is the latest chemistry proposal, `CHEMISTRY_PROJECT_PLAN.m
 
 **Overall status:** CP1 in progress. **Completed implementation:** steps 1.1 and 1.2. **Next action:** step 1.3, verify structures and assess the chemical comparisons. **Evidence:** 15 transcribed measurements covering 10 provisional compound IDs; scientific review pending. **Models/experiments performed:** none. **Updates sent to Melinda:** none.
 
+**Repository:** [nbach-hoang/ai-pharma](https://github.com/nbach-hoang/ai-pharma), private. Original full-text papers are kept in a local cache and excluded from Git.
+
 The study is long: approximately six part-time weeks in the original proposal, with data access and curation likely to control the pace. These are effort estimates, not promised dates. The initial session completed step 1.1; the user's follow-up requested step 1.2 and a new GitHub repository. This does not by itself complete CP1.
 
 ## Checkpoints to report
@@ -105,3 +107,4 @@ For any request to clarify or verify progress: read this ledger, inspect the cit
 | 2026-11-04 | Complete step 1.2; next is 1.3 | Five core full texts; 15 records / 10 provisional compound IDs; structure/comparability review remains open |
 | 2026-11-04 | Preserve mass measurements without inventing molar labels; add ng/mL support | Original acacetin units and unverified hydrate/calibration mass bases encountered in primary sources |
 | 2026-11-04 | Prepare a new private GitHub repository; exclude original full-text cache | User explicitly requested pushing project progress; existing authentication used; numerical transcriptions and source manifests are versioned |
+| 2026-11-04 | Created private repository nbach-hoang/ai-pharma | GitHub identity and private visibility verified; see README for repository link |
