@@ -20,20 +20,20 @@ One row per paper/dataset, with a stable unique `source_id`.
 
 ## Measurements: `data/curation/measurements.csv`
 
-One row per original measurement. Step 1.2 populated 15 records covering 10 provisional compound IDs. Never insert illustrative test values here. The reviewed transcription is `data/literature/pilot_extraction.json`; rebuild its CSV with `python -m ai_pharma.literature build`, or use `build --check` to detect unintended changes. Scientific and structure review remain pending step 1.3.
+One row per original measurement. Step 1.2 populated 15 records / 10 compounds; step 1.3 assessed their reference structures and comparison limits. Never insert illustrative test values. The unchanged numerical transcription is `data/literature/pilot_extraction.json`; `measurement_reviews.json` supplies a separate review overlay and `verified_structures.json` supplies named molecular references. Rebuild the working CSV with `python -m ai_pharma.literature build`, or use `build --check` to detect unintended changes. The overlay cannot change original numerical/condition fields.
 
 | Field | Enter |
 | --- | --- |
 | `measurement_id` | Unique ID for this measurement |
 | `compound_id`, `compound_name` | Stable provisional compound ID and reported name; standardisation/identity reconciliation comes later |
-| `structure_smiles`, `structure_status` | Original SMILES or `unknown`; `pending` / `verified` after source/identity review |
+| `structure_smiles`, `structure_status` | In the working CSV, reviewed reference SMILES from the compound registry; `pending` / `verified` refers to that molecular reference scope. Original source SMILES remain unknown in the frozen transcription. This is not a batch/solid-form certificate |
 | `source_id`, `source_locator` | Registry ID and precise table/page/row/column or dataset record locator |
 | `endpoint` | `intrinsic_equilibrium`, `total_equilibrium`, `kinetic`, or `unspecified` |
 | `relation` | `=`, `<`, `<=`, `>`, `>=`, or `~`. Only `=` is a point label for conversion |
 | `value`, `unit` | Finite original numerical value and one of the units below; concentration must be positive |
 | `molecular_weight_g_mol` | Positive molar mass corresponding to the reported mass concentration, including relevant salt/hydrate composition, or `unknown` |
 | `solvent`, `pH`, `temperature_C`, `method`, `solid_form` | Stated conditions/method/form or explicit `unknown`; pH/temperature are numeric when known. Put buffers/additives in `solvent` and details/uncertainty in `review_notes` |
-| `review_status`, `review_notes` | `pending`, `verified`, or `excluded`; explain verification, unresolved uncertainty or exclusion. Source/structure verification is human work |
+| `review_status`, `review_notes` | `pending`, `verified`, or `excluded`; after step 1.3, four NG records are source-reviewed for restricted descriptive use, eleven excluded from primary comparisons. `verified` does not mean validated equilibrium data. Explain limitations and molecular-reference scope |
 
 A known temperature must be above absolute zero. No universal pH cutoff is imposed; unusual pH requires scientific review. The checker reports missing conditions without inventing them.
 
@@ -57,7 +57,9 @@ python -m ai_pharma audit --require-reviewed
 
 Errors include broken references, malformed rows, duplicate record IDs, invalid dates, missing required entries, unsupported units, impossible numerical values and checksum mismatches. Warnings include absent measurements, missing conditions, censored data and unresolved structure/review status.
 
-`ready_for_pair_review` requires a human-verified record and structure, accessible full source, an exact convertible primary-equilibrium value, and explicit conditions/method/form. It means ready for a **manual comparison review**, not scientifically matched, independent, or model-ready. Pending/excluded records never count toward that total. Unknown solid form can be retained in evidence but requires a documented later decision before a primary comparison.
+`ready_for_pair_review` requires a source-reviewed record and reference structure, accessible full source, an exact convertible primary-equilibrium value, and explicit conditions/method/form. It means sufficiently complete for a primary comparison review, not scientifically matched, independent, or model-ready. Pending/excluded records never count toward that total. Unknown solid form can be retained in evidence but requires a documented decision before a primary comparison.
+
+After step 1.3 all records were assessed, but none meets this strict completeness flag. Three pairs can still be retained for restricted descriptive reporting via the CP1 narrow decision. The flag is not a claim that the documented review has not occurred.
 
 The JSON report includes all row-level issues and available logS conversions. The Markdown report gives counts and issues for review. Both record input hashes. No derived modelling dataset or checkpoint approval is produced. A zero-row intake can pass format checks, while `--require-reviewed` deliberately fails until at least one record is ready for manual pair review. CP1's full completion rules remain in `CHECKPOINT_PLAN.md`.
 

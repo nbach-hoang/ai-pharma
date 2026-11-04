@@ -1,0 +1,102 @@
+{
+  "checked_on": "2026-11-04",
+  "provider": "PubChem PUG-REST",
+  "files": [
+    {
+      "compound_id": "apigenin",
+      "query_name": "apigenin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/apigenin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/apigenin.json",
+      "sha256": "8e9bcd511f4f96c5078abdae3bd9973a4d801bd4bcab03349005a98cd7be13a5",
+      "CID": 5280443
+    },
+    {
+      "compound_id": "baicalein",
+      "query_name": "baicalein",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/baicalein/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/baicalein.json",
+      "sha256": "d433737a1e9df9b009f075fb76b7f2d9c02c95e859b7da42333eedc512b346b6",
+      "CID": 5281605
+    },
+    {
+      "compound_id": "chrysin",
+      "query_name": "chrysin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chrysin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/chrysin.json",
+      "sha256": "08f9c411fb87d634a2a2d79a699b06e15ec795b4804e273f85be7899dd355c93",
+      "CID": 5281607
+    },
+    {
+      "compound_id": "luteolin",
+      "query_name": "luteolin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/luteolin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/luteolin.json",
+      "sha256": "7ca31f00d662672477e5b2bbe4786e09dd50f330cfcbeb5aaf8e427caca1bba1",
+      "CID": 5280445
+    },
+    {
+      "compound_id": "acacetin",
+      "query_name": "acacetin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/acacetin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/acacetin.json",
+      "sha256": "fecd059f79feba7d320e074f3ee92abe5c3e2e99a1b2181a4d53e5595b369be9",
+      "CID": 5280442
+    },
+    {
+      "compound_id": "rutin",
+      "query_name": "rutin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/rutin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/rutin.json",
+      "sha256": "90f52b9900eae177dd30fccc1850da31f42c4cd79a116e61e67ab9d99fd81224",
+      "CID": 5280805
+    },
+    {
+      "compound_id": "naringenin",
+      "query_name": "(2S)-naringenin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%282S%29-naringenin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/naringenin.json",
+      "sha256": "81ec0866863695aedacdf507eef80c49d5634e2ddc9e5c647859afd1400ada4f",
+      "CID": 439246
+    },
+    {
+      "compound_id": "catechin",
+      "query_name": "(+)-catechin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%28%2B%29-catechin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/catechin.json",
+      "sha256": "d71aaeafe6d10967e01e9df5e08f7241581fcc6c3ae3a1cccf6026fd777334ef",
+      "CID": 9064
+    },
+    {
+      "compound_id": "hesperidin",
+      "query_name": "hesperidin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hesperidin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/hesperidin.json",
+      "sha256": "d2bd8f701d89008b9128f8f3556d3b402f8b2d881bb415ae9a63751e4beea5c5",
+      "CID": 10621
+    },
+    {
+      "compound_id": "morin_hydrate",
+      "query_name": "morin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/morin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/morin_hydrate.json",
+      "sha256": "9d9c0146c6a8151edcae2db68fca81d1c1b1a38b128eca400676e97f2c8cfdb2",
+      "CID": 5281670
+    },
+    {
+      "compound_id": "kaempferol",
+      "query_name": "kaempferol",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/kaempferol/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/kaempferol.json",
+      "sha256": "234438151a251bc1684a8ca24e7ce9f60e221d269564378b879824e346333f44",
+      "CID": 5280863
+    },
+    {
+      "compound_id": "quercetin",
+      "query_name": "quercetin",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/quercetin/property/Title,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,Charge/JSON",
+      "path": "data/structures/pubchem/quercetin.json",
+      "sha256": "54bf6f7c800d9d4cd50946444a24208450eb3571a7b8679eb181227230e14377",
+      "CID": 5280343
+    }
+  ]
+}

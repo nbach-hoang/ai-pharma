@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-04",
+  "semantics": "verified means source transcription and limitations reviewed; it does not certify thermodynamic validity, solid form, or model eligibility. structure_status refers to the documented molecular reference scope.",
+  "reviews": [
+    {
+      "measurement_id": "NG2005_APIGENIN",
+      "compound_id": "apigenin",
+      "review_status": "verified",
+      "disposition": "restricted_descriptive",
+      "review_note": "Step 1.3 assessment: Retain only for the three reviewed within-source descriptive hydroxylation comparisons; no controlled intrinsic-equilibrium or causal claim. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "NG2005_BAICALEIN",
+      "compound_id": "baicalein",
+      "review_status": "verified",
+      "disposition": "restricted_descriptive",
+      "review_note": "Step 1.3 assessment: Retain only for the three reviewed within-source descriptive hydroxylation comparisons; no controlled intrinsic-equilibrium or causal claim. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "NG2005_CHRYSIN",
+      "compound_id": "chrysin",
+      "review_status": "verified",
+      "disposition": "restricted_descriptive",
+      "review_note": "Step 1.3 assessment: Retain only for the three reviewed within-source descriptive hydroxylation comparisons; no controlled intrinsic-equilibrium or causal claim. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "NG2005_LUTEOLIN",
+      "compound_id": "luteolin",
+      "review_status": "verified",
+      "disposition": "restricted_descriptive",
+      "review_note": "Step 1.3 assessment: Retain only for the three reviewed within-source descriptive hydroxylation comparisons; no controlled intrinsic-equilibrium or causal claim. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "ACACETIN2021_WATER",
+      "compound_id": "acacetin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Cross-study O-methylation comparison is not condition matched; degradation and mass basis unresolved; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "ACACETIN2021_PH74",
+      "compound_id": "acacetin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Cross-study O-methylation comparison is not condition matched; degradation and mass basis unresolved; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "RASH2023_RUTIN",
+      "compound_id": "rutin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Operational endpoint unspecified; contextual framework/glycoside controls are not primary hydroxylation comparisons; batch/calibration mass basis unresolved. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "RASH2023_NARINGENIN",
+      "compound_id": "naringenin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Operational endpoint unspecified; contextual framework/glycoside controls are not primary hydroxylation comparisons; batch/calibration mass basis unresolved. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "RASH2023_CATECHIN",
+      "compound_id": "catechin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Operational endpoint unspecified; contextual framework/glycoside controls are not primary hydroxylation comparisons; batch/calibration mass basis unresolved. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "RASH2023_HESPERIDIN",
+      "compound_id": "hesperidin",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Operational endpoint unspecified; contextual framework/glycoside controls are not primary hydroxylation comparisons; batch/calibration mass basis unresolved. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "JANGID2018_HCL",
+      "compound_id": "morin_hydrate",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Unresolved 37 C versus room-temperature conflict and hydrate/calibration basis; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "JANGID2018_ACETATE",
+      "compound_id": "morin_hydrate",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Unresolved 37 C versus room-temperature conflict and hydrate/calibration basis; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "JANGID2018_WATER",
+      "compound_id": "morin_hydrate",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Unresolved 37 C versus room-temperature conflict and hydrate/calibration basis; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "JANGID2018_PBS",
+      "compound_id": "morin_hydrate",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Unresolved 37 C versus room-temperature conflict and hydrate/calibration basis; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    },
+    {
+      "measurement_id": "JANGID2018_TRIS",
+      "compound_id": "morin_hydrate",
+      "review_status": "excluded",
+      "disposition": "excluded_primary",
+      "review_note": "Step 1.3 assessment: Unresolved 37 C versus room-temperature conflict and hydrate/calibration basis; retained for audit only. Reference molecular graph verified; experimental solid form and mass basis are not certified."
+    }
+  ]
+}

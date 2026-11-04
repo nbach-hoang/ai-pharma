@@ -1,6 +1,6 @@
 # Checkpoint plan for Melinda: flavonoid solubility
 
-**Owner:** Ngoc Bach. **Prepared:** 4 November 2026. **Plan version:** 1.1.
+**Owner:** Ngoc Bach. **Prepared:** 4 November 2026. **Plan version:** 1.2.
 
 **Use this file whenever the project is recalled for clarification or verification.** It is the authoritative implementation ledger. Read the protocol and linked evidence before making scientific claims. Update statuses only when the stated outputs and checks exist.
 
@@ -8,17 +8,17 @@
 
 The active direction is the latest chemistry proposal, `CHEMISTRY_PROJECT_PLAN.md`: hydroxylation/O-methylation, measured aqueous solubility, and interpretable prediction for related flavonoids. The older DPP-4 proposal remains an alternative, not a second simultaneous project. This follows the direction recorded in the two existing proposals; Melinda's agreement has not been established here.
 
-**Overall status:** CP1 in progress. **Completed implementation:** steps 1.1 and 1.2. **Next action:** step 1.3, verify structures and assess the chemical comparisons. **Evidence:** 15 transcribed measurements covering 10 provisional compound IDs; scientific review pending. **Models/experiments performed:** none. **Updates sent to Melinda:** none.
+**Overall status:** CP1 complete with a **narrow** decision. **Completed implementation:** steps 1.1–1.3. **Next action:** step 2.1, obtain and audit a dated broad solubility dataset. **Evidence:** 15 assessed measurements / 10 compounds; 12 molecular reference graphs checked; five prospective pairs reviewed. **Supported scope:** three restricted descriptive hydroxylation comparisons; zero validated equilibrium pairs. O-methylation is deferred. **Models/experiments performed:** none. **Updates sent to Melinda:** none.
 
 **Repository:** [nbach-hoang/ai-pharma](https://github.com/nbach-hoang/ai-pharma), private. Original full-text papers are kept in a local cache and excluded from Git.
 
-The study is long: approximately six part-time weeks in the original proposal, with data access and curation likely to control the pace. These are effort estimates, not promised dates. The initial session completed step 1.1; the user's follow-up requested step 1.2 and a new GitHub repository. This does not by itself complete CP1.
+The study is long: approximately six part-time weeks in the original proposal, with data access and curation controlling the pace. These are effort estimates, not promised dates. Step 1.3 closed CP1 through the plan's narrower-scope route: operational concentration comparisons can be described, but controlled equilibrium/causal conclusions are not supported. See `reports/checkpoints/CP1_report.md` and protocol v1.0. A model benchmark remains conditional on CP2.
 
 ## Checkpoints to report
 
 | ID | Question for Melinda | Concrete deliverable | Completion / verification rule | Status |
 | --- | --- | --- | --- | --- |
-| CP1 | Is there a clear chemical question and enough comparable evidence? | Versioned protocol, source/access log, pilot evidence table, three proposed comparisons, feasibility decision | Aim for 10–20 measured compounds and at least three reviewed comparisons; verify original table/page locations, structures, endpoint, solvent, pH, temperature, method, and solid-form limits. If evidence is sparse, complete with a documented narrower scope instead of claiming those targets were met. | In progress: 1.1–1.2 complete; 1.3 open |
+| CP1 | Is there a clear chemical question and enough comparable evidence? | Versioned protocol, source/access log, pilot evidence table, three proposed comparisons, feasibility decision | Aim for 10–20 measured compounds and at least three reviewed comparisons; verify original table/page locations, structures, endpoint, solvent, pH, temperature, method, and solid-form limits. If evidence is sparse, complete with a documented narrower scope instead of claiming those targets were met. | Complete: narrow to three descriptive OH comparisons; zero validated equilibrium pairs; CP1_report.md |
 | CP2 | Can we build a defensible dataset without mixing different quantities? | Dated raw snapshots/checksums, clean modelling table, exclusions, duplicate groups, endpoint summary, external-set overlap audit | Every retained label traceable; original and standardised structures linked; transformations checked; duplicates grouped; missing conditions and dataset selection biases reported. Decide whether a broad ML benchmark is supportable. | Not started |
 | CP3 | Does a simple model predict unfamiliar chemistry better than a basic baseline? | Frozen split assignments, development comparison, prespecified test criteria, held-out predictions, error/applicability report | Constant, ridge, and random forest use identical splits; transformations fitted within training folds; structure/analogue leakage audited; test set opened only after criteria freeze. Report failures as results. | Not started |
 | CP4 | Can we explain three structural changes using both chemistry and evidence? | Three annotated case studies, matched-condition tables, descriptor/prediction differences, limitations | Verify actual substitution changes and conditions; distinguish measured differences, model behaviour, plausible mechanisms, and unresolved explanations. Do not infer a confident ranking from a difference smaller than supported uncertainty. | Not started |
@@ -35,8 +35,8 @@ Dependencies run CP1 → CP2 → CP3 → CP4 → CP5 → CP6. Literature notes c
 | --- | --- | --- | --- | --- | --- |
 | 1.1 | Fix the question and draft inclusion rules; establish source/measurement intake and numerical checks | Protocol v0.1, input tables, initial access audit, runnable checker, tests, CP1 progress note | Existing chemistry proposal | One working session | Complete; outputs below |
 | 1.2 | Read 3–5 original experimental/method papers; retrieve permissible source files; extract a pilot of approximately 10–20 measured compounds | Exact table/page/row locators; raw-file manifests; original values/units; missing conditions; no values taken solely from abstracts | 1.1 | 2–3 sessions; access dependent | Complete: five core papers reviewed; 15 records / 10 compound IDs, including three contextual flavonoids; see evidence below |
-| 1.3 | Verify structures and three potential comparisons; review condition comparability; freeze or narrow the study | Pair-review table and annotated structures; documented CP1 go/narrow/no-go decision; protocol v1.0 | 1.2 | 1–2 sessions | Next |
-| 2.1 | Obtain and audit a versioned broad solubility dataset, initially AqSolDB | Raw snapshot/checksum/licence; column/reliability-group/endpoint audit; chosen subset and exclusions | CP1 decision | 1–2 sessions | Open |
+| 1.3 | Verify structures and three potential comparisons; review condition comparability; freeze or narrow the study | Pair-review table and annotated structures; documented CP1 go/narrow/no-go decision; protocol v1.0 | 1.2 | 1–2 sessions | Complete: 12 reference graphs, five pair reviews, three restricted descriptions; protocol v1.0 frozen |
+| 2.1 | Obtain and audit a versioned broad solubility dataset, initially AqSolDB | Raw snapshot/checksum/licence; column/reliability-group/endpoint audit; chosen subset and exclusions | CP1 narrow decision; model feasibility remains conditional | 1–2 sessions | Next |
 | 2.2 | Implement structure standardisation, concentration conversion, repeat-measurement handling and provenance links | Original/standardised structures; clean table; exclusion log; tested transformations | 2.1 | 2–3 sessions | Open |
 | 2.3 | Group duplicate/related structures and check case-study overlap against all development data | Duplicate groups; independent/exposed case-study register; diversity and label summary; CP2 decision | 2.2 | 1 session | Open |
 | 3.1 | Compute fixed descriptors; save grouped split assignments and audit cross-split similarity | Feature specification; split files; leakage audit; feasibility of grouped evaluation | CP2 | 1–2 sessions | Open |
@@ -70,6 +70,8 @@ This section describes the historical baseline. Its frozen audit and report are 
 
 ## Step 1.2 completion evidence
 
+Historical step 1.2 state: the frozen report/audits are `reports/checkpoints/CP1_step_1_2.md` and `step_1_2_*`. Step 1.3 adds a separate review overlay; the numerical source transcription remains unchanged.
+
 - `docs/LITERATURE_REVIEW_STEP_1_2.md`: five core full-text papers reviewed, methods/limitations, exact numerical locations and additional source exclusions.
 - `data/literature/pilot_extraction.json` → `data/curation/measurements.csv`: 15 original condition-specific records, 10 provisional compound IDs. Three contextual flavonoids are not counted as ten condition-matched aglycones.
 - `data/raw/source_manifest.json`: eight locally cached original PDF/XML files, pinned by URL, byte count and SHA-256. Full-text cache is excluded from Git.
@@ -81,6 +83,22 @@ This section describes the historical baseline. Its frozen audit and report are 
 **Verification:** 43 tests passed. `python -m ai_pharma.literature verify --require-snapshots` checked all eight source hashes, matched all 15 CSV rows to the reviewed transcription, and verified 11 original XML cells. `python -m ai_pharma audit` reported 11 registered sources, 15 measurements / 10 compound IDs, four arithmetic molar conversions and zero input errors. All scientific/structure flags remain pending, so `--require-reviewed` still deliberately fails.
 
 **Material limits for 1.3:** uncertain degradation/solid forms, unstated Ng solubility pH, the morin temperature conflict, hydrate/calibration mass bases, and four unspecified-endpoint control records. No matched O-methylation pair or kaempferol/quercetin comparison has been established. Do not pool studies or train on this pilot as a general dataset.
+
+## Step 1.3 and CP1 completion evidence
+
+- `reports/checkpoints/CP1_report.md`: completed scientific review and explicit **narrow** decision, with the three descriptive ratios and material limits.
+- `config/study_protocol.json` / `docs/STUDY_PROTOCOL.md`: protocol v1.0 freezes the narrowed question; O-methylation and the unmeasured kaempferol/quercetin pair remain deferred.
+- `data/structures/pubchem_manifest.json` and `pubchem/*.json`: twelve dated minimal reference-property responses with byte hashes. `identity_review.json` documents source identities and experimental/batch limitations.
+- `data/structures/verified_structures.json` and `data/curation/compound_registry.csv`: molecular reference graphs checked for formula, stereochemical InChIKey and substituent counts. Ten pilot compounds plus two unmeasured references; no experimental solid-form certification.
+- `data/curation/measurement_reviews.json`: all 15 records assessed independently of the unchanged numerical transcription. Four source-reviewed NG records are restricted to descriptive use; eleven are excluded from primary comparisons. Original values, units and conditions are not overwritten.
+- `data/curation/comparison_review.csv` / `pair_review.json`: five prospective pairs reviewed. Exact one-step graph edits verified; three same-source OH comparisons retained descriptively, one cross-source O-methylation comparison blocked, one pair blocked for missing measurements.
+- `reports/figures/CP1_hydroxylation_comparisons.png` / `.svg`: annotated structures; added OH groups highlighted, visually inspected.
+- `data/curation/cp1_decision.json` and `case_study_holdout.csv`: explicit scope decision and four compounds reserved from model development if used as external descriptive cases. Full identity/source-overlap audit still required later.
+- `ai_pharma/review.py`, `tests/test_review.py` and `docs/STRUCTURE_REVIEW_STEP_1_3.md`: reproducible structure/pair checks, safeguards against unsupported ratios, and the optional pinned RDKit dependency.
+
+**Verification:** 57 tests passed; `python -m ai_pharma.review check` matches the generated data; all 12 reference snapshot hashes and graphs pass. The source/transcription checks still reconcile 15 rows, 11 XML cells and four documented PDF transcriptions. The evidence audit has no input errors; zero rows pass its strict primary-comparison completeness guard. That does not prevent CP1 completing through its documented narrower-scope route.
+
+**Next:** step 2.1, audit a dated broad dataset. Do not infer model readiness from CP1 completion, use unverified parent masses for hydrate data, or call the descriptive ratios causal substituent effects.
 
 ## Reporting and verification routine
 
@@ -108,3 +126,5 @@ For any request to clarify or verify progress: read this ledger, inspect the cit
 | 2026-11-04 | Preserve mass measurements without inventing molar labels; add ng/mL support | Original acacetin units and unverified hydrate/calibration mass bases encountered in primary sources |
 | 2026-11-04 | Prepare a new private GitHub repository; exclude original full-text cache | User explicitly requested pushing project progress; existing authentication used; numerical transcriptions and source manifests are versioned |
 | 2026-11-04 | Created private repository nbach-hoang/ai-pharma | GitHub identity and private visibility verified; see README for repository link |
+| 2026-11-04 | Complete step 1.3 and CP1 with a narrow decision; freeze protocol v1.0 | Three exact OH graph comparisons support descriptions of reported within-source concentrations; no validated equilibrium pairs or matched O-methylation result |
+| 2026-11-04 | Keep reference structures separate from experimental solid/mass basis | S-naringenin reference matched to the paper; parent graph for morin hydrate does not resolve water stoichiometry; no raw numerical fields changed |

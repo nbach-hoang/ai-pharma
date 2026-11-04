@@ -1,6 +1,6 @@
 # Chemistry-guided evaluation of natural-product solubility
 
-**Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for the authoritative checkpoints, implementation steps and current evidence. Steps 1.1 and 1.2 were implemented on 4 November 2026; CP1 remains in progress. The proposal below is retained as the original rationale.
+**Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for current evidence. Steps 1.1–1.3 are complete; CP1 narrowed the study to three descriptive hydroxylation comparisons and deferred O-methylation. The [CP1 report](reports/checkpoints/CP1_report.md) and protocol v1.0 govern the next work. The proposal below is retained as the original rationale.
 
 Revised recommendation for Ngoc Bach · 3 November 2026
 

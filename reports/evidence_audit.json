@@ -1,21 +1,29 @@
 {
   "study_id": "flavonoid-solubility",
-  "protocol_version": "0.2",
-  "protocol_status": "provisional_until_CP1_review",
+  "protocol_version": "1.0",
+  "protocol_status": "CP1_complete_narrowed",
   "protocol_date": "2026-11-04",
   "python_version": "3.14.6",
   "input_sha256": {
-    "config/study_protocol.json": "29ca8c93e875f03a3710cb92e88c4dac08bdf069fc5a2e3d33e058eba782a7df",
-    "data/curation/sources.csv": "b60f7a87b3b1343948c7920962d12bf9a6a58518660ae6a94f1cf15c6f529bc5",
-    "data/curation/measurements.csv": "75a37c8defdaa07f64d02c10eb521414e630c777ddc870309e622bf334887409",
+    "config/study_protocol.json": "2b3b57a9ed7c511b6b7d5ee4c7717353a78799928949d3c98cf984e8b0e03159",
+    "data/curation/sources.csv": "9daa3eabf3e94a7526410ced955ffaeb30b175677e62820f7dbaade806a69ac2",
+    "data/curation/measurements.csv": "dcea755e99101bf9672dad9a293e537ff2cf02252fcda2074a0c6f655828df8e",
     "data/literature/pilot_extraction.json": "16bf96c7d5dde736851a4431b6ee982a2e0fe466d8c49665b0fd40c63f2705a5",
-    "data/raw/source_manifest.json": "fca7c3dbe3c7ce427983de57e10cd299935cb583a41aebac43e19ce2501cdf3c"
+    "data/raw/source_manifest.json": "fca7c3dbe3c7ce427983de57e10cd299935cb583a41aebac43e19ce2501cdf3c",
+    "data/structures/pubchem_manifest.json": "f0534150fdc05db31af81300c21f1ed54898443c752b65add1ceee35b058c459",
+    "data/structures/identity_review.json": "f33df8afb17edbd5166c5db6b83695caac9e3e8623bfdc84119c24e8b0102913",
+    "data/structures/verified_structures.json": "454519e6470e7c6cc2fb8d254877ec78449819f0de573b41c3f95f977e20dbb9",
+    "data/curation/measurement_reviews.json": "64913fd6f1ad05e1c6217de155b9f41deeff64a7371d541bf736492e65b6ca5c",
+    "data/curation/pair_review.json": "25e246aaa1c973400b35d8edb6259369db410a1dc223aa68114a5416ebccc2bd",
+    "data/curation/cp1_decision.json": "9f10a6351b5f3f00910f8251e569e9aa348f4e21707fb85388a77abac7948a9c",
+    "data/curation/comparison_review.csv": "4a155dd05295a31b5f76b3cc1a9b8061eb21ab40333485444d4b54368ad3d8f0",
+    "data/curation/case_study_holdout.csv": "f3988513df711076f067fe466cf8607e0993ec9fefa227a60c90f74f05d85784"
   },
   "counts": {
-    "registered_sources": 11,
+    "registered_sources": 12,
     "sources_by_access": {
       "access_limited": 1,
-      "full_text": 8,
+      "full_text": 9,
       "search_preview": 2
     },
     "measurement_rows": 15,
@@ -23,7 +31,7 @@
     "ready_for_pair_review": 0,
     "molar_point_conversions": 4,
     "errors": 0,
-    "warnings": 66
+    "warnings": 37
   },
   "records": [
     {
@@ -156,15 +164,9 @@
     },
     {
       "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_APIGENIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_APIGENIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
+      "table": "sources",
+      "record_id": "PUBCHEM_REFERENCES",
+      "message": "licence unverified; check before reuse or redistribution"
     },
     {
       "level": "warning",
@@ -176,31 +178,7 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "NG2005_BAICALEIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_BAICALEIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_BAICALEIN",
       "message": "unknown conditions: pH, solid_form"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_CHRYSIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_CHRYSIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
     },
     {
       "level": "warning",
@@ -212,31 +190,7 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "NG2005_LUTEOLIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_LUTEOLIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "NG2005_LUTEOLIN",
       "message": "unknown conditions: pH, solid_form"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "ACACETIN2021_WATER",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "ACACETIN2021_WATER",
-      "message": "structure review pending; SMILES not parsed by this checker"
     },
     {
       "level": "warning",
@@ -254,18 +208,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "ACACETIN2021_PH74",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "ACACETIN2021_PH74",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "ACACETIN2021_PH74",
       "message": "unknown conditions: solid_form"
     },
     {
@@ -284,18 +226,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "RASH2023_RUTIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_RUTIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_RUTIN",
       "message": "unknown conditions: solid_form"
     },
     {
@@ -309,18 +239,6 @@
       "table": "measurements",
       "record_id": "RASH2023_NARINGENIN",
       "message": "endpoint outside primary equilibrium comparisons"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_NARINGENIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_NARINGENIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
     },
     {
       "level": "warning",
@@ -344,18 +262,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "RASH2023_CATECHIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_CATECHIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_CATECHIN",
       "message": "unknown conditions: solid_form"
     },
     {
@@ -374,18 +280,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "RASH2023_HESPERIDIN",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_HESPERIDIN",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "RASH2023_HESPERIDIN",
       "message": "unknown conditions: solid_form"
     },
     {
@@ -398,18 +292,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "JANGID2018_HCL",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_HCL",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_HCL",
       "message": "unknown conditions: temperature_C, solid_form"
     },
     {
@@ -422,18 +304,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "JANGID2018_ACETATE",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_ACETATE",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_ACETATE",
       "message": "unknown conditions: temperature_C, solid_form"
     },
     {
@@ -441,18 +311,6 @@
       "table": "measurements",
       "record_id": "JANGID2018_ACETATE",
       "message": "mass concentration retained; molar conversion deferred until molecular mass/basis is verified"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_WATER",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_WATER",
-      "message": "structure review pending; SMILES not parsed by this checker"
     },
     {
       "level": "warning",
@@ -470,18 +328,6 @@
       "level": "warning",
       "table": "measurements",
       "record_id": "JANGID2018_PBS",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_PBS",
-      "message": "structure review pending; SMILES not parsed by this checker"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_PBS",
       "message": "unknown conditions: temperature_C, solid_form"
     },
     {
@@ -489,18 +335,6 @@
       "table": "measurements",
       "record_id": "JANGID2018_PBS",
       "message": "mass concentration retained; molar conversion deferred until molecular mass/basis is verified"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_TRIS",
-      "message": "measurement review pending"
-    },
-    {
-      "level": "warning",
-      "table": "measurements",
-      "record_id": "JANGID2018_TRIS",
-      "message": "structure review pending; SMILES not parsed by this checker"
     },
     {
       "level": "warning",

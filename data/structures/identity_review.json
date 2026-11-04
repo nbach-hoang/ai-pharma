@@ -1,0 +1,150 @@
+{
+  "date": "2026-11-04",
+  "review_scope": "Named molecular reference graphs; experimental solid forms, hydrate stoichiometry, batch stereochemical purity and calibration mass bases remain unverified.",
+  "compounds": [
+    {
+      "compound_id": "apigenin",
+      "expected_cid": 5280443,
+      "expected_formula": "C15H10O5",
+      "expected_phenolic_oh": 3,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "named_parent",
+      "source_identity_evidence": "NG2005 Figure 1, PDF p.2: 5,7,4-prime-trihydroxyflavone; graph checked visually.",
+      "limitations": "Core hydroxylation case-study molecule.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "baicalein",
+      "expected_cid": 5281605,
+      "expected_formula": "C15H10O5",
+      "expected_phenolic_oh": 3,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "named_parent",
+      "source_identity_evidence": "NG2005 Figure 1, PDF p.2: 5,6,7-trihydroxyflavone; graph checked visually.",
+      "limitations": "Adds the 6-OH relative to chrysin.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "chrysin",
+      "expected_cid": 5281607,
+      "expected_formula": "C15H10O4",
+      "expected_phenolic_oh": 2,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "named_parent",
+      "source_identity_evidence": "NG2005 Figure 1, PDF p.2: 5,7-dihydroxyflavone; graph checked visually.",
+      "limitations": "Shared base for 6-OH and 4-prime-OH comparisons.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "luteolin",
+      "expected_cid": 5280445,
+      "expected_formula": "C15H10O6",
+      "expected_phenolic_oh": 4,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "named_parent",
+      "source_identity_evidence": "NG2005 Figure 1, PDF p.2: 5,7,3-prime,4-prime-tetrahydroxyflavone; graph checked visually.",
+      "limitations": "Adds the 3-prime-OH relative to apigenin.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "acacetin",
+      "expected_cid": 5280442,
+      "expected_formula": "C16H12O5",
+      "expected_phenolic_oh": 2,
+      "expected_aromatic_methoxy": 1,
+      "structure_scope": "named_parent",
+      "source_identity_evidence": "ACACETIN2021 names acacetin; PubChem identity/IUPAC name specifies apigenin 4-prime methyl ether.",
+      "limitations": "Chemical O-methylation relationship verified; solubility comparison is cross-study and blocked.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "rutin",
+      "expected_cid": 5280805,
+      "expected_formula": "C27H30O16",
+      "expected_phenolic_oh": 4,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "parent_excluding_crystal_water",
+      "source_identity_evidence": "RASHIDINEJAD2023 Figure 1(a), PDF p.2; named glycoside checked against reference graph.",
+      "limitations": "Source footnote describes commercial trihydrate; a parent graph does not determine the sample mass basis.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "naringenin",
+      "expected_cid": 439246,
+      "expected_formula": "C15H12O5",
+      "expected_phenolic_oh": 3,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "named_stereoisomer",
+      "source_identity_evidence": "RASHIDINEJAD2023 Figure 1(b), PDF p.2 explicitly labels (S)-naringenin; matched to CID 439246, not stereounspecified CID 932.",
+      "limitations": "Reference (2S) identity verified; experimental batch enantiomeric composition not measured here.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "catechin",
+      "expected_cid": 9064,
+      "expected_formula": "C15H14O6",
+      "expected_phenolic_oh": 4,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "parent_excluding_crystal_water",
+      "source_identity_evidence": "RASHIDINEJAD2023 Figure 1(e) and Section 3.1 identify (+)-catechin; CID 9064 is (2R,3S).",
+      "limitations": "Source footnote describes commercial monohydrate; parent mass is not automatically the calibration basis.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "hesperidin",
+      "expected_cid": 10621,
+      "expected_formula": "C28H34O15",
+      "expected_phenolic_oh": 2,
+      "expected_aromatic_methoxy": 1,
+      "structure_scope": "named_stereoisomer",
+      "source_identity_evidence": "RASHIDINEJAD2023 Figure 1(c), PDF p.2; named glycoside reference with 2S flavanone stereochemistry.",
+      "limitations": "Contextual glycoside; no batch or crystal-form certificate reviewed.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "morin_hydrate",
+      "expected_cid": 5281670,
+      "expected_formula": "C15H10O7",
+      "expected_phenolic_oh": 5,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "parent_excluding_unknown_hydrate",
+      "source_identity_evidence": "JANGID2018 names morin hydrate; PubChem morin CID 5281670 is used solely as its molecular parent reference.",
+      "limitations": "No water stoichiometry or experimental mass basis inferred; source temperature conflict remains.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": true
+    },
+    {
+      "compound_id": "kaempferol",
+      "expected_cid": 5280863,
+      "expected_formula": "C15H10O6",
+      "expected_phenolic_oh": 4,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "reference_only_no_measurement",
+      "source_identity_evidence": "PubChem named reference; proposed comparison only, no pilot measurement.",
+      "limitations": "Not included in the count of ten measured compounds.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": false
+    },
+    {
+      "compound_id": "quercetin",
+      "expected_cid": 5280343,
+      "expected_formula": "C15H10O7",
+      "expected_phenolic_oh": 5,
+      "expected_aromatic_methoxy": 0,
+      "structure_scope": "reference_only_no_measurement",
+      "source_identity_evidence": "PubChem named reference; proposed comparison only, no pilot measurement.",
+      "limitations": "Not included in the count of ten measured compounds.",
+      "mass_basis_status": "unverified_do_not_use_reference_mass_for_labels",
+      "has_pilot_measurement": false
+    }
+  ]
+}

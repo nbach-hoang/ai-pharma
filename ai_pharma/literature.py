@@ -47,15 +47,55 @@ def pilot_rows(pack):
 
 
 def pilot_csv_bytes(pack):
+    return rows_csv_bytes(pilot_rows(pack))
+
+
+def rows_csv_bytes(rows):
     output = io.StringIO(newline="")
     writer = csv.DictWriter(output, fieldnames=MEASUREMENT_FIELDS, lineterminator="\n")
     writer.writeheader()
-    writer.writerows(pilot_rows(pack))
+    writer.writerows(rows)
     return output.getvalue().encode("utf-8")
 
 
+def reviewed_pilot_rows(root, structures=None):
+    """Apply scientific review separately from the frozen source transcription."""
+    rows = pilot_rows(load_pack(root))
+    path = root / "data/curation/measurement_reviews.json"
+    if not path.exists():
+        return rows
+    reviews = json.loads(path.read_text(encoding="utf-8"))["reviews"]
+    if structures is None:
+        structures = json.loads((root / "data/structures/verified_structures.json").read_text(encoding="utf-8"))
+    registry = {item["compound_id"]: item for item in structures["compounds"]}
+    by_id = {item["measurement_id"]: item for item in reviews}
+    if len(by_id) != len(reviews) or set(by_id) != {row["measurement_id"] for row in rows}:
+        raise ValueError("measurement review must cover every source row exactly once")
+    for row in rows:
+        review = by_id[row["measurement_id"]]
+        if set(review) != {"measurement_id", "compound_id", "review_status", "disposition", "review_note"}:
+            raise ValueError("review overlay may not change original values, units or conditions")
+        if review["compound_id"] != row["compound_id"]:
+            raise ValueError("review compound does not match the original source record")
+        if (review["review_status"], review["disposition"]) not in {
+            ("verified", "restricted_descriptive"), ("excluded", "excluded_primary")
+        }:
+            raise ValueError("completed scientific review requires a conservative explicit disposition")
+        reference = registry[row["compound_id"]]
+        if not reference["has_pilot_measurement"]:
+            raise ValueError("unmeasured reference cannot be used as a pilot measurement")
+        row["structure_smiles"] = reference["reference_smiles"]
+        row["structure_status"] = "verified"
+        row["review_status"] = review["review_status"]
+        row["review_notes"] += (" " + review["review_note"] +
+                                f" Reference structure: PubChem CID {reference['reference_cid']}; "
+                                f"scope {reference['structure_scope']}. Original source supplied no SMILES; "
+                                "reference molecular mass is not substituted for experimental mass basis.")
+    return rows
+
+
 def build_pilot(root, check=False):
-    expected = pilot_csv_bytes(load_pack(root))
+    expected = rows_csv_bytes(reviewed_pilot_rows(root))
     target = root / "data/curation/measurements.csv"
     if check:
         if target.read_bytes() != expected:
@@ -148,7 +188,9 @@ def verify_transcriptions(root, require_snapshots=False):
     return {"measurement_rows": len(rows), "compound_ids": len({row["compound_id"] for row in rows}),
             "CSV_matches_transcription": True, "XML_source_cells_verified": xml_checked,
             "visually_reviewed_PDF_records": manual, "XML_checks_unavailable": unavailable,
-            "scientific_pair_review": "pending_step_1.3"}
+            "scientific_pair_review": ("completed_with_narrowed_scope"
+                                       if (root / "data/curation/cp1_decision.json").exists()
+                                       else "pending_step_1.3")}
 
 
 def main(argv=None):

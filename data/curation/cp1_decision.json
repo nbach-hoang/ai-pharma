@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-04",
+  "checkpoint": "CP1",
+  "step": "1.3",
+  "status": "complete",
+  "decision": "narrow",
+  "scope_freeze": "v1.0",
+  "active_question": "Within the Ng et al. four-flavone saturation study, how do reported molar concentrations vary across three verified hydroxylation changes, and, if a separately curated benchmark is supportable, do simple models reproduce these descriptive differences?",
+  "retained_pair_ids": [
+    "OH_4PRIME",
+    "OH_6",
+    "OH_3PRIME"
+  ],
+  "allowed_claims": [
+    "Describe the original reported concentrations and their within-study ratios.",
+    "Show the verified single-OH graph changes.",
+    "Explain why degradation, missing pH/solid forms and measurement heterogeneity limit interpretation."
+  ],
+  "unsupported_claims": [
+    "Causal hydroxylation or O-methylation effects on intrinsic equilibrium solubility.",
+    "A matched O-methylation result from the pilot.",
+    "Prediction accuracy, candidate efficacy, dosing, or model readiness."
+  ],
+  "primary_equilibrium_pairs": 0,
+  "restricted_descriptive_pairs": 3,
+  "O_methylation_status": "deferred_until_comparable_primary_measurements",
+  "next_step": "2.1: audit a dated broad solubility dataset before choosing any modelling subset",
+  "independence_policy": "Keep the four Ng compounds and close identity variants out of model development if used as external case studies; audit full overlap and provenance before making any independence claim.",
+  "review_owner": "Project evidence review; no approval or experimental access from Melinda inferred."
+}

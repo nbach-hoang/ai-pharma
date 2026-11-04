@@ -1,5 +1,7 @@
 # Step 1.2: experimental evidence pilot
 
+**Historical step 1.2 state:** step 1.3 subsequently completed the structure/comparison review and narrowed CP1. See [the completed CP1 report](../reports/checkpoints/CP1_report.md). The numerical transcription described below remains unchanged; the working CSV now includes a separate review overlay.
+
 Completed 4 November 2026. **Numerical transcription completed; scientific pair review remains pending step 1.3.** No model has been trained and no new laboratory experiment has been performed.
 
 The pilot contains **15 separate records for 10 provisional compound IDs** from four experimental papers. A fifth full paper informed endpoint/method review without supplying a defensible numerical label. Seven compounds are aglycones or an aglycone hydrate; rutin, hesperidin and catechin provide contextual flavonoid records. This is not a set of ten condition-matched aglycones.

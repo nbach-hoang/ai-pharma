@@ -1,24 +1,91 @@
 {
   "study_id": "flavonoid-solubility",
-  "version": "0.2",
+  "version": "1.0",
   "date": "2026-11-04",
-  "status": "provisional_until_CP1_review",
-  "question": "How do hydroxylation and O-methylation relate to measured aqueous solubility of closely related flavonoids, and can simple structure-property models reproduce those differences?",
+  "status": "CP1_complete_narrowed",
+  "question": "Within the Ng et al. four-flavone saturation study, how do reported molar concentrations vary across three verified hydroxylation changes, and, if a separately curated benchmark is supportable, do simple models reproduce these descriptive differences?",
   "target_representation": "log10(mol/L)",
-  "primary_endpoints": ["intrinsic_equilibrium", "total_equilibrium"],
+  "primary_endpoints": [
+    "intrinsic_equilibrium",
+    "total_equilibrium"
+  ],
   "endpoint_rule": "Keep intrinsic and total equilibrium measurements separate. Compare only reviewed comparable conditions. Kinetic and unspecified endpoints remain outside the primary comparison.",
   "unknown_marker": "unknown",
-  "pilot_compound_target": [10, 20],
+  "pilot_compound_target": [
+    10,
+    20
+  ],
   "comparison_target": 3,
   "prospective_comparisons": [
-    {"compounds": ["apigenin", "luteolin"], "change": "hydroxylation", "status": "structure_and_measurement_review_pending"},
-    {"compounds": ["kaempferol", "quercetin"], "change": "hydroxylation", "status": "structure_and_measurement_review_pending"},
-    {"compounds": [], "change": "O-methylation", "status": "select_only_after_comparable_primary_measurements_are_found"}
+    {
+      "compounds": [
+        "kaempferol",
+        "quercetin"
+      ],
+      "change": "hydroxylation",
+      "status": "blocked_no_pilot_measurements"
+    },
+    {
+      "compounds": [
+        "apigenin",
+        "acacetin"
+      ],
+      "change": "O-methylation",
+      "status": "blocked_incomparable_measurements"
+    }
   ],
-  "models_planned": ["training_median", "ridge", "random_forest"],
+  "models_planned": [
+    "training_median",
+    "ridge",
+    "random_forest"
+  ],
   "primary_metric": "MAE_log10_mol_L",
   "random_seed": 42,
   "evaluation_criteria_status": "not_set_freeze_in_step_3.3_before_test_evaluation",
-  "scope_freeze_status": "not_frozen_review_in_step_1.3",
-  "scope_exclusions": ["DPP-4_screening", "docking", "human_dose_predictions", "therapeutic_efficacy_claims"]
+  "scope_freeze_status": "frozen_step_1.3_descriptive_hydroxylation_scope",
+  "scope_exclusions": [
+    "DPP-4_screening",
+    "docking",
+    "human_dose_predictions",
+    "therapeutic_efficacy_claims"
+  ],
+  "original_question": "How do hydroxylation and O-methylation relate to measured aqueous solubility of closely related flavonoids, and can simple structure-property models reproduce those differences?",
+  "O_methylation_status": "deferred_until_comparable_primary_measurements",
+  "interpretation": "Reported operational saturation concentrations; no controlled intrinsic-equilibrium or causal claim.",
+  "modelling_status": "conditional_on_CP2_dataset_audit",
+  "case_study_holdout_compounds": [
+    "chrysin",
+    "apigenin",
+    "baicalein",
+    "luteolin"
+  ],
+  "active_comparisons": [
+    {
+      "pair_id": "OH_4PRIME",
+      "compounds": [
+        "chrysin",
+        "apigenin"
+      ],
+      "change": "4-prime hydroxylation",
+      "use": "restricted_descriptive"
+    },
+    {
+      "pair_id": "OH_6",
+      "compounds": [
+        "chrysin",
+        "baicalein"
+      ],
+      "change": "6-hydroxylation",
+      "use": "restricted_descriptive"
+    },
+    {
+      "pair_id": "OH_3PRIME",
+      "compounds": [
+        "apigenin",
+        "luteolin"
+      ],
+      "change": "3-prime hydroxylation",
+      "use": "restricted_descriptive"
+    }
+  ]
 }

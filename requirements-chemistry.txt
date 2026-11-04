@@ -1,0 +1,2 @@
+# Optional structure review dependency; core evidence/transcription commands use stdlib.
+rdkit==2026.3.6

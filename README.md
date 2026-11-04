@@ -2,11 +2,11 @@
 
 [Private GitHub repository](https://github.com/nbach-hoang/ai-pharma)
 
-Investigate how hydroxylation and O-methylation relate to measured aqueous solubility of related flavonoids, then evaluate whether simple models reproduce those comparisons.
+Study three within-source hydroxylation comparisons using reported flavonoid saturation concentrations. Any later model benchmark depends on a separate dataset audit. O-methylation is deferred until comparable primary measurements are available.
 
 **Start here:** [checkpoint and implementation plan](CHECKPOINT_PLAN.md). This is the saved reference for progress, clarification, and verification.
 
-Current state: **CP1 in progress; steps 1.1 and 1.2 implemented.** The pilot contains 15 original measurement records covering 10 provisional compound IDs. Structure and chemical-comparison review remain pending; no model has been trained.
+Current state: **CP1 complete with a narrower scope; steps 1.1–1.3 implemented.** The pilot contains 15 assessed measurements / 10 compounds. Twelve molecular reference graphs and five prospective pairs were checked; three comparisons are retained for descriptive use, with zero validated equilibrium pairs. No model has been trained. **Next: step 2.1, broad dataset audit.**
 
 ## Project references
 
@@ -15,6 +15,7 @@ Current state: **CP1 in progress; steps 1.1 and 1.2 implemented.** The pilot con
 - [Initial source-access audit](docs/SOURCE_AUDIT.md)
 - [Step 1.2 literature review](docs/LITERATURE_REVIEW_STEP_1_2.md) and [source verification record](reports/literature_verification.json)
 - [Latest progress update for Melinda](reports/checkpoints/CP1_progress.md)
+- [Completed CP1 report](reports/checkpoints/CP1_report.md), [structure/comparison review](docs/STRUCTURE_REVIEW_STEP_1_3.md), and [annotated structures](reports/figures/CP1_hydroxylation_comparisons.png)
 - [Original chemistry rationale](CHEMISTRY_PROJECT_PLAN.md)
 
 ## Run the first implementation
@@ -51,7 +52,16 @@ Once scientifically reviewed measurements are expected, use:
 python -m ai_pharma audit --require-reviewed
 ```
 
-The evidence-audit exit codes are `0` = no structural/numerical errors, `1` = evidence errors or no review-ready measurements when required, `2` = input/configuration failure. `--require-reviewed` currently fails intentionally: all 15 rows await step 1.3. A successful format/transcription check does **not** certify CP1 completion or experimental comparability. Mass-to-molar conversion remains withheld when the molecular-mass basis is unverified.
+The evidence-audit exit codes are `0` = no structural/numerical errors, `1` = evidence errors or no review-ready measurements when required, `2` = input/configuration failure. `--require-reviewed` still fails intentionally: the required conditions/forms or mass bases remain unresolved after review. CP1 completed through a narrower-scope decision, not by declaring these records fully comparable. Mass-to-molar conversion remains withheld when the experimental mass basis is unverified.
+
+## Molecular reference and pair review
+
+```powershell
+python -m pip install -r requirements-chemistry.txt
+python -m ai_pharma.review check
+```
+
+This optional stage uses pinned RDKit 2026.3.6 and the committed PubChem property snapshots. The workspace already had that version installed. `python -m ai_pharma.review build` regenerates the molecular registry, pair tables and annotated figures, and applies the separate scientific-review overlay when rebuilding the working CSV. Original numerical transcriptions remain unchanged. Reference molecular identities do not certify the experimental solid form or hydrate/calibration mass basis. Core evidence/transcription commands still use only the standard library; molecular tests are explicitly skipped if RDKit is absent.
 
 ## Layout
 

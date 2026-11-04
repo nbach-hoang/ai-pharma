@@ -1,0 +1,147 @@
+{
+  "rdkit_version": "2026.03.6",
+  "input_sha256": {
+    "data/structures/pubchem_manifest.json": "f0534150fdc05db31af81300c21f1ed54898443c752b65add1ceee35b058c459",
+    "data/structures/identity_review.json": "f33df8afb17edbd5166c5db6b83695caac9e3e8623bfdc84119c24e8b0102913",
+    "data/curation/measurement_reviews.json": "64913fd6f1ad05e1c6217de155b9f41deeff64a7371d541bf736492e65b6ca5c",
+    "data/curation/pair_review.json": "25e246aaa1c973400b35d8edb6259369db410a1dc223aa68114a5416ebccc2bd",
+    "data/curation/cp1_decision.json": "9f10a6351b5f3f00910f8251e569e9aa348f4e21707fb85388a77abac7948a9c",
+    "data/literature/pilot_extraction.json": "16bf96c7d5dde736851a4431b6ee982a2e0fe466d8c49665b0fd40c63f2705a5",
+    "config/study_protocol.json": "2b3b57a9ed7c511b6b7d5ee4c7717353a78799928949d3c98cf984e8b0e03159"
+  },
+  "counts": {
+    "reference_graphs_verified": 12,
+    "pilot_compound_ids": 10,
+    "measurements_assessed": 15,
+    "prospective_pairs_reviewed": 5,
+    "restricted_descriptive_pairs": 3,
+    "primary_equilibrium_pairs": 0,
+    "pair_statuses": {
+      "restricted_descriptive": 3,
+      "blocked_incomparable_measurements": 1,
+      "blocked_missing_measurements": 1
+    }
+  },
+  "decision": {
+    "date": "2026-11-04",
+    "checkpoint": "CP1",
+    "step": "1.3",
+    "status": "complete",
+    "decision": "narrow",
+    "scope_freeze": "v1.0",
+    "active_question": "Within the Ng et al. four-flavone saturation study, how do reported molar concentrations vary across three verified hydroxylation changes, and, if a separately curated benchmark is supportable, do simple models reproduce these descriptive differences?",
+    "retained_pair_ids": [
+      "OH_4PRIME",
+      "OH_6",
+      "OH_3PRIME"
+    ],
+    "allowed_claims": [
+      "Describe the original reported concentrations and their within-study ratios.",
+      "Show the verified single-OH graph changes.",
+      "Explain why degradation, missing pH/solid forms and measurement heterogeneity limit interpretation."
+    ],
+    "unsupported_claims": [
+      "Causal hydroxylation or O-methylation effects on intrinsic equilibrium solubility.",
+      "A matched O-methylation result from the pilot.",
+      "Prediction accuracy, candidate efficacy, dosing, or model readiness."
+    ],
+    "primary_equilibrium_pairs": 0,
+    "restricted_descriptive_pairs": 3,
+    "O_methylation_status": "deferred_until_comparable_primary_measurements",
+    "next_step": "2.1: audit a dated broad solubility dataset before choosing any modelling subset",
+    "independence_policy": "Keep the four Ng compounds and close identity variants out of model development if used as external case studies; audit full overlap and provenance before making any independence claim.",
+    "review_owner": "Project evidence review; no approval or experimental access from Melinda inferred."
+  },
+  "pairs": [
+    {
+      "pair_id": "OH_4PRIME",
+      "left": "chrysin",
+      "right": "apigenin",
+      "operation": "hydroxylation",
+      "position_label": "4-prime OH addition",
+      "left_measurement": "NG2005_CHRYSIN",
+      "right_measurement": "NG2005_APIGENIN",
+      "status": "restricted_descriptive",
+      "reason": "Same reported saturation protocol; missing solubility pH and solid forms, plus degradation, prevent a controlled equilibrium or causal interpretation.",
+      "single_graph_edit_verified": true,
+      "equivalent_edit_sites": 1,
+      "shared_reported_protocol": true,
+      "primary_equilibrium_eligible": false,
+      "reported_ratio_right_over_left": 0.7534562211981578,
+      "reported_delta_logS_right_minus_left": -0.12294197685222397,
+      "ratio_interpretation": "descriptive_only_no_causal_or_significance_claim"
+    },
+    {
+      "pair_id": "OH_6",
+      "left": "chrysin",
+      "right": "baicalein",
+      "operation": "hydroxylation",
+      "position_label": "6-OH addition",
+      "left_measurement": "NG2005_CHRYSIN",
+      "right_measurement": "NG2005_BAICALEIN",
+      "status": "restricted_descriptive",
+      "reason": "Same reported saturation protocol; particularly strong baicalein/chrysin degradation in the separate stability experiment requires restriction.",
+      "single_graph_edit_verified": true,
+      "equivalent_edit_sites": 1,
+      "shared_reported_protocol": true,
+      "primary_equilibrium_eligible": false,
+      "reported_ratio_right_over_left": 6.317972350230413,
+      "reported_delta_logS_right_minus_left": 0.800577720940983,
+      "ratio_interpretation": "descriptive_only_no_causal_or_significance_claim"
+    },
+    {
+      "pair_id": "OH_3PRIME",
+      "left": "apigenin",
+      "right": "luteolin",
+      "operation": "hydroxylation",
+      "position_label": "3-prime OH addition",
+      "left_measurement": "NG2005_APIGENIN",
+      "right_measurement": "NG2005_LUTEOLIN",
+      "status": "restricted_descriptive",
+      "reason": "Same reported saturation protocol; preserve the observed molar-concentration difference without assigning a causal hydration/packing mechanism.",
+      "single_graph_edit_verified": true,
+      "equivalent_edit_sites": 2,
+      "shared_reported_protocol": true,
+      "primary_equilibrium_eligible": false,
+      "reported_ratio_right_over_left": 18.333333333333336,
+      "reported_delta_logS_right_minus_left": 1.2632414347745815,
+      "ratio_interpretation": "descriptive_only_no_causal_or_significance_claim"
+    },
+    {
+      "pair_id": "OMETHYL_4PRIME",
+      "left": "apigenin",
+      "right": "acacetin",
+      "operation": "O-methylation",
+      "position_label": "4-prime OH to OCH3",
+      "left_measurement": "NG2005_APIGENIN",
+      "right_measurement": "ACACETIN2021_PH74",
+      "status": "blocked_incomparable_measurements",
+      "reason": "24 h versus 48 h, PBS+ versus phosphate buffer, HPLC versus LC-MS/MS, unstated Ng solubility pH, unverified acacetin mass basis, and degradation. No solubility ratio is calculated.",
+      "single_graph_edit_verified": true,
+      "equivalent_edit_sites": 1,
+      "shared_reported_protocol": false,
+      "primary_equilibrium_eligible": false,
+      "reported_ratio_right_over_left": null,
+      "reported_delta_logS_right_minus_left": null,
+      "ratio_interpretation": "not_calculated"
+    },
+    {
+      "pair_id": "OH_KAEMPFEROL_QUERCETIN",
+      "left": "kaempferol",
+      "right": "quercetin",
+      "operation": "hydroxylation",
+      "position_label": "3-prime OH addition",
+      "left_measurement": null,
+      "right_measurement": null,
+      "status": "blocked_missing_measurements",
+      "reason": "Structures form the proposed single-OH comparison, but neither compound has an eligible pilot measurement. No numerical comparison is supplied.",
+      "single_graph_edit_verified": true,
+      "equivalent_edit_sites": 2,
+      "shared_reported_protocol": false,
+      "primary_equilibrium_eligible": false,
+      "reported_ratio_right_over_left": null,
+      "reported_delta_logS_right_minus_left": null,
+      "ratio_interpretation": "not_calculated"
+    }
+  ]
+}
