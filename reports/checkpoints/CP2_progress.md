@@ -28,6 +28,8 @@ The snapshot has **19,795 prepared input rows**, one fewer than the paper report
 
 **Approved condition-verified/model-ready records: zero.** The 7,235 candidates are a pool for further curation, not validated intrinsic-solubility labels. CP1's frozen v1.0 question and original pilot measurements remain unchanged.
 
+An isolated export of implementation commit `94d7a3656146bf0dda63102ee851361404c8d7ef` reproduced all 78 tests, the dataset and molecular checks, the transcription rebuild, and every saved audit input hash without network access or the ignored paper cache. See the [reproduction record](../reproduction_step_2_1.json).
+
 Read the [dataset audit](../aqsoldb_audit.md), [detailed implementation/evidence note](../../docs/DATASET_AUDIT_STEP_2_1.md), [snapshot manifest](../../data/raw/aqsoldb_manifest.json), and [checkpoint plan](../../CHECKPOINT_PLAN.md).
 
 **Next: step 2.2**, implement consistent structure standardisation and traceable label handling. Step 2.3 will then address duplicate groups, source overlap and the final CP2 modelling decision.

@@ -112,6 +112,8 @@ Historical step 1.2 state: the frozen report/audits are `reports/checkpoints/CP1
 
 **Verification:** 78 tests passed. The dataset build/check verifies source bytes and regenerates the audit and candidate list. Original pilot numerical transcriptions and protocol v1.0 are unchanged. Two SMILES are unparseable, six parsed/supplied identifiers disagree, and luteolin C-2398 is withheld as a known case overlap. Full duplicate/identity-variant/source independence review remains for 2.3.
 
+**Offline reproduction:** `reports/reproduction_step_2_1.json` records the isolated export of implementation commit `94d7a3656146bf0dda63102ee851361404c8d7ef`. All 78 tests, the dataset/molecular checks, the transcription rebuild, and saved input hashes passed without network access or the ignored original-paper cache.
+
 **Material limit:** the curated export has no record-level endpoint, solvent, pH, temperature, method or solid-form columns. There are zero verified condition-matched primary records and zero approved model-ready rows at this stage. The candidate pool supports proceeding to 2.2, not silently treating mixed labels as intrinsic equilibrium solubility.
 
 **Next:** step 2.2. Keep originals immutable, standardise structures consistently, document all transformations and exclusions, and define label handling without inventing missing conditions. CP2's modelling decision follows 2.3.

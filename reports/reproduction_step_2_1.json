@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-11-04",
+  "implementation_commit": "94d7a3656146bf0dda63102ee851361404c8d7ef",
+  "verification_method": "Exported the committed Git tree into an isolated .local checkout, without ignored full-paper cache or network access.",
+  "python_version": "3.14.6",
+  "tests": {
+    "run": 78,
+    "failures": 0,
+    "errors": 0,
+    "molecular_and_dataset_graph_tests_executed": true
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -q",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.dataset check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.review check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.literature build --check",
+      "exit_code": 0
+    }
+  ],
+  "all_saved_input_hashes_match_exported_files": true,
+  "dataset_artifacts_verified": 18,
+  "author_git_blobs_verified": 14,
+  "curated_rows": 9982,
+  "provisional_intake_rows": 7235,
+  "model_ready_rows": 0,
+  "original_papers_absent_from_export": true,
+  "frozen_protocol_and_original_pilot_unchanged": true
+}
