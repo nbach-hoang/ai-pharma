@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-11-04",
+  "implementation_commit": "f5a6a857271c92cdb85aa3fccb0445dbc86219fd",
+  "verification_method": "Exported committed Git tree into isolated .local checkout without ignored original-paper cache.",
+  "python_version": "3.14.6",
+  "tests": {
+    "run": 57,
+    "failures": 0,
+    "errors": 0,
+    "molecular_graph_tests_executed": true
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -q",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.review check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.literature build --check",
+      "exit_code": 0
+    }
+  ],
+  "saved_input_hashes_match_exported_files": true,
+  "reference_graphs_verified": 12,
+  "restricted_descriptive_pairs": 3,
+  "validated_equilibrium_pairs": 0,
+  "full_research_papers_absent_from_export": true,
+  "original_paper_source_verification": "Separate local source check recorded in literature_verification.json; original papers are not part of this export."
+}
