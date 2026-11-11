@@ -1,0 +1,54 @@
+{
+  "checked_on": "2026-11-11",
+  "checkpoint": "CP2",
+  "steps_completed": [
+    "2.1",
+    "2.2",
+    "2.3"
+  ],
+  "decision": "restricted_go_for_empirical_saturation_benchmarking",
+  "python_version": "3.14.6",
+  "tests": {
+    "run": 93,
+    "failures": 0,
+    "errors": 0,
+    "molecular_dataset_curation_and_grouping_tests_executed": true
+  },
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -q",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma audit",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.review check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.dataset check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.curation check",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ai_pharma.grouping check",
+      "exit_code": 0
+    }
+  ],
+  "all_saved_input_hashes_match": true,
+  "total_candidates_processed": 7235,
+  "standardised_records": 7235,
+  "unique_connectivity_cores": 7034,
+  "unique_bemis_murcko_scaffolds": 1610,
+  "stereoisomer_collision_groups": 183,
+  "stereoisomer_rows": 384,
+  "case_study_holdouts_unexposed": 4,
+  "model_ready_rows": 0,
+  "modelling_authorised": false,
+  "frozen_protocol_and_original_pilot_unchanged": true
+}

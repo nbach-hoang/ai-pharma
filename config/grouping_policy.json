@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "date": "2026-11-11",
+  "stage": "2.3_duplicate_grouping_and_overlap_audit",
+  "dataset": "AqSolDB author snapshot (step 2.2 standardised candidate pool)",
+  "input_standardised_count": 7235,
+  "scaffold_method": "Bemis-Murcko ring framework via rdkit.Chem.Scaffolds.MurckoScaffold",
+  "connectivity_grouping_key": "connectivity_inchikey_14",
+  "case_study_holdout_compounds": [
+    "apigenin",
+    "baicalein",
+    "chrysin",
+    "luteolin"
+  ],
+  "contextual_reference_compounds": [
+    "acacetin",
+    "rutin",
+    "naringenin",
+    "catechin",
+    "hesperidin",
+    "morin_hydrate",
+    "kaempferol",
+    "quercetin"
+  ],
+  "cp2_decision": "restricted_go_for_empirical_saturation_benchmarking",
+  "decision_rationale": "The 7,235 candidates form a clean, standardised, neutral organic set with traceable provenance and unexposed case-study holdouts. Because experimental conditions remain uncharacterised literature values, CP3 modeling must be framed strictly as an empirical benchmark of reported room-temperature aqueous saturation concentration with mandatory grouped evaluation, not thermodynamic intrinsic equilibrium solubility.",
+  "modelling_authorised": false,
+  "status": "step_2_3_complete_CP2_closed",
+  "next_required_step": "3.1: compute fixed descriptors and save grouped split assignments"
+}

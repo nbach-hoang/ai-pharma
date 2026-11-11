@@ -6,7 +6,7 @@ Study three within-source hydroxylation comparisons using reported flavonoid sat
 
 **Start here:** [checkpoint and implementation plan](CHECKPOINT_PLAN.md). This is the saved reference for progress, clarification, and verification.
 
-Current state: **CP1 complete with a narrower scope; CP2 in progress; step 2.1 implemented.** The original pilot remains 15 assessed measurements / 10 compounds. The broad AqSolDB author snapshot contains 9,982 records, with 7,235 selected for further curation and zero approved model-ready records. No model has been trained. **Next: step 2.2, structure standardisation and traceable label handling.**
+Current state: **CP1 complete with a narrower scope; CP2 complete with a Restricted Go decision; CP3 ready to start.** The original pilot remains 15 assessed measurements / 10 compounds. The broad AqSolDB author snapshot contains 9,982 records, with 7,235 selected, standardised, and grouped into 7,034 connectivity cores and 1,610 Bemis-Murcko scaffolds with zero approved model-ready records. No model has been trained. **Next: step 3.1, compute fixed descriptors and save grouped cross-validation split assignments.**
 
 ## Project references
 
@@ -14,9 +14,10 @@ Current state: **CP1 complete with a narrower scope; CP2 in progress; step 2.1 i
 - [Evidence entry guide](docs/EVIDENCE_GUIDE.md)
 - [Initial source-access audit](docs/SOURCE_AUDIT.md)
 - [Step 1.2 literature review](docs/LITERATURE_REVIEW_STEP_1_2.md) and [source verification record](reports/literature_verification.json)
-- [Latest progress update for Melinda](reports/checkpoints/CP2_progress.md)
 - [Completed CP1 report](reports/checkpoints/CP1_report.md), [structure/comparison review](docs/STRUCTURE_REVIEW_STEP_1_3.md), and [annotated structures](reports/figures/CP1_hydroxylation_comparisons.png)
 - [Step 2.1 dataset audit](reports/aqsoldb_audit.md), [acquisition/selection details](docs/DATASET_AUDIT_STEP_2_1.md), and [third-party notices](THIRD_PARTY_NOTICES.md)
+- [Step 2.2 standardisation audit](reports/standardisation_audit.md), [standardisation methodology](docs/STRUCTURE_STANDARDIZATION_STEP_2_2.md), and [clean standardised table](data/curation/aqsoldb_standardised.csv)
+- [Step 2.3 duplicate & stereoisomer audit](reports/duplicate_grouping_audit.md), [methodology note](docs/DUPLICATE_GROUPING_AND_OVERLAP_STEP_2_3.md), [case-study exposure register](data/curation/case_study_exposure_register.csv), and [completed CP2 report](reports/checkpoints/CP2_report.md)
 - [Original chemistry rationale](CHEMISTRY_PROJECT_PLAN.md)
 
 ## Run the first implementation
@@ -72,6 +73,24 @@ python -m ai_pharma.dataset check
 ```
 
 This stage uses the pinned RDKit dependency above. The committed CC0 data snapshot and source notices support offline reproduction. The audit verifies original file hashes and source links, reports missing conditions and structure/label issues, and writes a provisional intake ID list. It does not standardise or repair raw structures, approve uniform intrinsic-solubility labels, or fit a model. See the dataset report for the distinction between 7,235 candidates and zero model-ready records.
+
+## Structure standardisation and curation
+
+```powershell
+python -m ai_pharma.curation build
+python -m ai_pharma.curation check
+```
+
+This step standardises all 7,235 candidate structures using RDKit `Cleanup` and `Normalize`, assigns stereochemistry, indexes 183 stereoisomer collision groups across 7,034 connectivity cores, and computes exact molarity and neutral-parent mass concentrations. Missing experimental conditions remain explicitly `unknown`, and no model fitting is authorized.
+
+## Duplicate grouping and overlap audit
+
+```powershell
+python -m ai_pharma.grouping build
+python -m ai_pharma.grouping check
+```
+
+This step decomposes all candidate compounds into Bemis-Murcko scaffolds (1,610 cyclic scaffolds + acyclic class) and 2D connectivity cores (7,034 cores), analyzes stereoisomer label divergences, verifies that all 4 external case-study holdout compounds remain 100% unexposed from development candidates, and completes Checkpoint 2 with a Restricted Go decision for empirical room-temperature saturation modeling.
 
 ## Layout
 

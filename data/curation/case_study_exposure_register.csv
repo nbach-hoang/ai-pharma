@@ -1,0 +1,13 @@
+compound_id,reference_cid,reference_formula,reference_inchikey,connectivity_inchikey_14,case_study_role,has_pilot_measurement,curated_aqsoldb_matches,candidate_pool_matches,raw_source_matches,exposure_status,independence_verified,notes
+apigenin,5280443,C15H10O5,KZNIFHPLKGYRTM-UHFFFAOYSA-N,KZNIFHPLKGYRTM,case_study_holdout,True,,,,unexposed_held_out,true,Reserved case study strictly excluded from development data
+baicalein,5281605,C15H10O5,FXNFHKRTJBSTCS-UHFFFAOYSA-N,FXNFHKRTJBSTCS,case_study_holdout,True,,,,unexposed_held_out,true,Reserved case study strictly excluded from development data
+chrysin,5281607,C15H10O4,RTIXKCRFFJGDFG-UHFFFAOYSA-N,RTIXKCRFFJGDFG,case_study_holdout,True,,,,unexposed_held_out,true,Reserved case study strictly excluded from development data
+luteolin,5280445,C15H10O6,IQPNAANSBPBGFQ-UHFFFAOYSA-N,IQPNAANSBPBGFQ,case_study_holdout,True,C-2398,,C-2398,unexposed_held_out,true,Reserved case study strictly excluded from development data
+acacetin,5280442,C16H12O5,DANYIYRPLHHOCZ-UHFFFAOYSA-N,DANYIYRPLHHOCZ,contextual_reference,True,,,,unexposed_absent,true,Compound absent from AqSolDB and all source tables
+rutin,5280805,C27H30O16,IKGXIBQEEMLURG-NVPNHPEKSA-N,IKGXIBQEEMLURG,contextual_reference,True,,,,unexposed_absent,true,Compound absent from AqSolDB and all source tables
+naringenin,439246,C15H12O5,FTVWIRXFELQLPI-ZDUSSCGKSA-N,FTVWIRXFELQLPI,contextual_reference,True,,,,unexposed_absent,true,Compound absent from AqSolDB and all source tables
+catechin,9064,C15H14O6,PFTAWBLQPZVEMU-DZGCQCFKSA-N,PFTAWBLQPZVEMU,contextual_reference,True,,,,unexposed_absent,true,Compound absent from AqSolDB and all source tables
+hesperidin,10621,C28H34O15,QUQPHWDTPGMPEX-QJBIFVCTSA-N,QUQPHWDTPGMPEX,contextual_reference,True,A-675,A-675,A-336;A-345;A-675;A-695;A-856;A-881,candidate_member,false,Contextual pilot compound present in candidates (A-675)
+morin_hydrate,5281670,C15H10O7,YXOLAZRVSSWPPT-UHFFFAOYSA-N,YXOLAZRVSSWPPT,contextual_reference,True,A-1247,A-1247,A-1247;B-980;C-2443;D-1642;E-1254;G-852,candidate_member,false,Contextual pilot compound present in candidates (A-1247)
+kaempferol,5280863,C15H10O6,IYRMWMYZSQPJKC-UHFFFAOYSA-N,IYRMWMYZSQPJKC,contextual_reference,False,,,,unexposed_absent,true,Compound absent from AqSolDB and all source tables
+quercetin,5280343,C15H10O7,REFJWTPEDVJJIY-UHFFFAOYSA-N,REFJWTPEDVJJIY,contextual_reference,False,C-2442,C-2442,C-2442,candidate_member,false,Contextual pilot compound present in candidates (C-2442)

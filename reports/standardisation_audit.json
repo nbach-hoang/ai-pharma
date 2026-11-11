@@ -1,0 +1,48 @@
+{
+  "dataset": "AqSolDB author snapshot (provisional candidates from step 2.1)",
+  "stage": "2.2_structure_standardisation",
+  "source_commit": "8e02b548fd9a78778ff89a5aa9a460d1a289cc3a",
+  "rdkit_version": "2026.03.6",
+  "summary": {
+    "total_candidates_processed": 7235,
+    "standardised_records": 7235,
+    "excluded_records": 0,
+    "unique_standard_smiles": 7235,
+    "unique_standard_inchikeys": 7235,
+    "unique_connectivity_inchikeys": 7034,
+    "stereoisomer_groups_count": 183,
+    "stereoisomer_rows_count": 384,
+    "max_stereoisomer_group_size": 4,
+    "replicate_type_counts": {
+      "G1_collapsed_multi_source": 1734,
+      "G1_single_source": 4940,
+      "G5_consistent_averaged": 561
+    },
+    "inchikey_changed_from_original_count": 2,
+    "inchikey_changed_ids": [
+      "B-1228",
+      "B-4603"
+    ],
+    "smiles_canonicalized_or_normalized_count": 4984,
+    "label_range_log10_mol_L": [
+      -13.1719,
+      2.1376816201
+    ],
+    "molar_solubility_range_mol_L": [
+      6.73131633e-14,
+      137.303504
+    ],
+    "mass_solubility_range_g_L": [
+      4.36000888e-11,
+      23636.2902
+    ],
+    "condition_columns_all_unknown": true,
+    "model_ready_rows": 0,
+    "modelling_authorised": false
+  },
+  "input_sha256": {
+    "config/standardisation_policy.json": "7078618be16cd21f50913538edb28fd0ce3ecb4ebcc4eb8ee2e541a00f9dbc88",
+    "data/curation/aqsoldb_candidate_ids.csv": "946a9852c9e7491b987e4c9df1811ec8665b885948cfb9d1435b657dbc5e05f9",
+    "data/curation/aqsoldb_row_audit.csv": "28e3eaf8b98994fb5102059e28ed077882bfecbd785dd825330cb0fe493d9712"
+  }
+}

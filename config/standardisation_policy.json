@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "date": "2026-11-11",
+  "stage": "2.2_structure_standardisation",
+  "dataset": "AqSolDB author snapshot (provisional candidates from step 2.1)",
+  "source_commit": "8e02b548fd9a78778ff89a5aa9a460d1a289cc3a",
+  "input_candidate_count": 7235,
+  "standardisation_pipeline": [
+    "rdMolStandardize.Cleanup",
+    "rdMolStandardize.Normalizer",
+    "Chem.AssignStereochemistry"
+  ],
+  "tautomer_policy": "preserve_standardised_resonance_and_stereochemistry_defer_clustering_to_2.3",
+  "allowed_elements": [
+    "H",
+    "C",
+    "N",
+    "O",
+    "P",
+    "S",
+    "F",
+    "Cl",
+    "Br",
+    "I"
+  ],
+  "require_single_component": true,
+  "require_neutral": true,
+  "require_carbon": true,
+  "mass_basis_note": "calculated from neutral parent molecular weight; experimental hydrate or salt form is unverified",
+  "missing_condition_value": "unknown",
+  "condition_fields": [
+    "endpoint",
+    "solvent",
+    "pH",
+    "temperature_C",
+    "method",
+    "solid_form"
+  ],
+  "replicate_types": [
+    "G1_single_source",
+    "G1_collapsed_multi_source",
+    "G5_consistent_averaged"
+  ],
+  "modelling_authorised": false,
+  "selection_status": "step_2_2_standardised_curation_pool_not_a_modelling_dataset",
+  "next_required_step": "2.3: group duplicates, stereoisomers, and audit full case-study/source overlap before a CP2 modelling decision"
+}
