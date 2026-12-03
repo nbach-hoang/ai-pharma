@@ -1,0 +1,140 @@
+{
+  "stage": "3.1",
+  "date": "2026-12-03",
+  "rdkit": "2026.03.6",
+  "input_sha256": {
+    "data/curation/aqsoldb_grouped.csv": "730d958601db810f9c430e5bbe7ff6ca0f4f4ec009dbf20a6fb3ec0732be31f1",
+    "config/model_split_policy.json": "1e73cd4f09cc9fb1784d6789b03e5f94721b68cca6851bc46023831593ca1676",
+    "data/curation/compound_registry.csv": "6259b2ef41752a79e32b18b8f3fdbe1d35625ac32b866db5888259b5e9d58b74",
+    "data/curation/case_study_holdout.csv": "f3988513df711076f067fe466cf8607e0993ec9fefa227a60c90f74f05d85784",
+    "config/study_protocol.json": "2b3b57a9ed7c511b6b7d5ee4c7717353a78799928949d3c98cf984e8b0e03159",
+    "config/grouping_policy.json": "5a9f65c7abe5c49e4f76d671128b7e19f31f5c646c5c9b45ffa51de2a2d320de"
+  },
+  "output_sha256": {
+    "data/modeling/features.csv": "47720ad831a9e915ab7832229af9c80573d540b15d9f736ac53049d0ecc3bca3",
+    "data/modeling/splits.csv": "a3e506d4d1ac10e0bf15bf0e19422f24f3c6361941446f91082e121662066b90",
+    "data/modeling/nearest_training.csv": "b0f75e3ebe49952313be79d6191cac684ab30e0e0ee6e16452e001895b06b481",
+    "data/modeling/case_similarity.csv": "ada4c9df5e3a1cd1bc71f3f727eba3bbe0c7507cc20a9c965b4b422ecabb468f"
+  },
+  "rows": 7235,
+  "feature_count": 9,
+  "development_count": 5828,
+  "test_count": 1407,
+  "group_count": 3262,
+  "cross_partition_connectivity_overlaps": 0,
+  "cross_partition_cyclic_scaffold_overlaps": 0,
+  "partitions": {
+    "dev_0": {
+      "rows": 1360,
+      "groups": 1,
+      "acyclic_rows": 0,
+      "similarity": {
+        "n": 1360,
+        "mean": 0.452525,
+        "median": 0.444444,
+        "max": 0.8125,
+        "ge_0.7": 23,
+        "ge_0.85": 0,
+        "ge_1.0": 0
+      }
+    },
+    "dev_1": {
+      "rows": 1117,
+      "groups": 650,
+      "acyclic_rows": 346,
+      "similarity": {
+        "n": 1117,
+        "mean": 0.50766,
+        "median": 0.48,
+        "max": 1.0,
+        "ge_0.7": 146,
+        "ge_0.85": 63,
+        "ge_1.0": 43
+      }
+    },
+    "dev_2": {
+      "rows": 1117,
+      "groups": 653,
+      "acyclic_rows": 350,
+      "similarity": {
+        "n": 1117,
+        "mean": 0.507425,
+        "median": 0.47619,
+        "max": 1.0,
+        "ge_0.7": 156,
+        "ge_0.85": 79,
+        "ge_1.0": 49
+      }
+    },
+    "dev_3": {
+      "rows": 1117,
+      "groups": 651,
+      "acyclic_rows": 344,
+      "similarity": {
+        "n": 1117,
+        "mean": 0.489977,
+        "median": 0.46,
+        "max": 1.0,
+        "ge_0.7": 131,
+        "ge_0.85": 63,
+        "ge_1.0": 34
+      }
+    },
+    "dev_4": {
+      "rows": 1117,
+      "groups": 652,
+      "acyclic_rows": 359,
+      "similarity": {
+        "n": 1117,
+        "mean": 0.510206,
+        "median": 0.478261,
+        "max": 1.0,
+        "ge_0.7": 156,
+        "ge_0.85": 76,
+        "ge_1.0": 43
+      }
+    },
+    "test": {
+      "rows": 1407,
+      "groups": 655,
+      "acyclic_rows": 354,
+      "similarity": {
+        "n": 1407,
+        "mean": 0.524442,
+        "median": 0.5,
+        "max": 1.0,
+        "ge_0.7": 177,
+        "ge_0.85": 69,
+        "ge_1.0": 39
+      }
+    }
+  },
+  "cases": [
+    {
+      "compound_id": "apigenin",
+      "nearest_development_ID": "A-2184",
+      "tanimoto": 0.6666666666666666,
+      "connectivity_overlap": false
+    },
+    {
+      "compound_id": "baicalein",
+      "nearest_development_ID": "A-2184",
+      "tanimoto": 0.42,
+      "connectivity_overlap": false
+    },
+    {
+      "compound_id": "chrysin",
+      "nearest_development_ID": "A-2184",
+      "tanimoto": 0.6136363636363636,
+      "connectivity_overlap": false
+    },
+    {
+      "compound_id": "luteolin",
+      "nearest_development_ID": "A-2184",
+      "tanimoto": 0.7142857142857143,
+      "connectivity_overlap": false
+    }
+  ],
+  "test_labels_evaluated": false,
+  "models_fitted": 0
+}

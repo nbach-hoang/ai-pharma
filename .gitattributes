@@ -3,3 +3,10 @@
 *.png binary
 data/structures/pubchem/*.json -text
 data/raw/aqsoldb/** -text -whitespace
+
+# Frozen protocol bytes and packaged report assets must survive checkout unchanged.
+config/model_split_policy.json -text
+config/model_training_policy.json -text
+config/candidate_proposal_policy.json -text
+reports/final/** -text
+*.zip binary

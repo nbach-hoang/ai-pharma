@@ -1,0 +1,41 @@
+{
+  "stage": "5.1-5.3",
+  "decision": "no_go_for_prospective_model_ranking_evidence_led_measurements_only",
+  "coconut_candidates": 0,
+  "reference_graphs_audited": 12,
+  "selected_references": 7,
+  "selected_reference_ids": [
+    "acacetin",
+    "apigenin",
+    "baicalein",
+    "chrysin",
+    "kaempferol",
+    "luteolin",
+    "quercetin"
+  ],
+  "measurement_proposals": 5,
+  "new_predictions": 0,
+  "rankings_authorised": 0,
+  "selected_structural_screen_pass": 6,
+  "selected_development_overlap": 1,
+  "selected_test_overlap": 0,
+  "all_development_overlap": 2,
+  "all_test_overlap": 1,
+  "input_sha256": {
+    "config/candidate_proposal_policy.json": "02f746a241346f37679d944a94ebaf87dc3060632e73f3a0ceec5b71cb28f3cc",
+    "data/curation/compound_registry.csv": "6259b2ef41752a79e32b18b8f3fdbe1d35625ac32b866db5888259b5e9d58b74",
+    "data/curation/comparison_review.csv": "4a155dd05295a31b5f76b3cc1a9b8061eb21ab40333485444d4b54368ad3d8f0",
+    "data/curation/measurements.csv": "dcea755e99101bf9672dad9a293e537ff2cf02252fcda2074a0c6f655828df8e",
+    "data/curation/case_study_exposure_register.csv": "2e17e75e82f608ae399cf0edac04dde027878da0b83d901617a6eccb5b81ff27",
+    "config/model_evaluation_criteria.json": "6d674a8c6648c079f1a084b71d9c54b96a217e8ded5ec50ee6882bf235f85bec",
+    "reports/test_metrics.json": "66e3ae795e9ead8f3660348507098e3f89a7bd2e1a81d1ecbed4ffa9738bc17c",
+    "reports/case_study_analysis.json": "b841241ec578152aa297c939c7a6d90e316c23482a016aa99834bff4417a5253",
+    "data/curation/aqsoldb_grouped.csv": "730d958601db810f9c430e5bbe7ff6ca0f4f4ec009dbf20a6fb3ec0732be31f1",
+    "data/modeling/features.csv": "47720ad831a9e915ab7832229af9c80573d540b15d9f736ac53049d0ecc3bca3",
+    "data/modeling/splits.csv": "a3e506d4d1ac10e0bf15bf0e19422f24f3c6361941446f91082e121662066b90"
+  },
+  "output_sha256": {
+    "data/modeling/candidate_reference_audit.csv": "0cb628408b4a14e537e5c86ebf37022c0a9fe16c2b4224487d90778ae5686a65",
+    "data/modeling/measurement_proposals.csv": "ce34e427717b7dc4a6f6ddc2e92e19cbc7e229c2744f08e14b18403519427507"
+  }
+}

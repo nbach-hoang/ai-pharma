@@ -1,0 +1,5 @@
+compound_id,nearest_development_ID,tanimoto,connectivity_overlap
+apigenin,A-2184,0.6666666666666666,False
+baicalein,A-2184,0.42,False
+chrysin,A-2184,0.6136363636363636,False
+luteolin,A-2184,0.7142857142857143,False

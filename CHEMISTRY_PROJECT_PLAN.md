@@ -2,7 +2,7 @@
 
 **Implementation and progress:** See [CHECKPOINT_PLAN.md](CHECKPOINT_PLAN.md) for current evidence. Steps 1.1–1.3 are complete; CP1 narrowed the study to three descriptive hydroxylation comparisons and deferred O-methylation. The [CP1 report](reports/checkpoints/CP1_report.md) and protocol v1.0 govern the next work. The proposal below is retained as the original rationale.
 
-Step 2.1 has since audited a fixed AqSolDB author snapshot and selected a provisional curation pool. CP2 remains in progress; the next action is step 2.2. No modelling dataset is approved yet.
+CP1-CP6 have closed through the documented restricted/no-go route. The forest passes the coarse empirical benchmark; confident positional ranking is unsupported. CP5 produced five evidence-led measurement proposals, not a COCONUT screen. CP6 compiled the final report and reproduced the workflow. See the checkpoint ledger and final report. Controlled experiments remain proposed.
 
 Revised recommendation for Ngoc Bach · 3 November 2026
 

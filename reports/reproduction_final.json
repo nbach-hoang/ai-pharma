@@ -1,0 +1,125 @@
+{
+  "date_utc": "2026-12-03T04:29:54.078300+00:00",
+  "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+  "commands": [
+    {
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "......................[11:28:53] SMILES Parse Error: syntax error while parsing: invalid-smiles-string\n[11:28:53] SMILES Parse Error: check for mistakes around position 1:\n[11:28:53] invalid-smiles-string\n[11:28:53] ^\n[11:28:53] SMILES Parse Error: Failed parsing SMILES 'invalid-smiles-string' for input: 'invalid-smiles-string'\n[11:28:53] SMILES Parse Error: syntax error while parsing: CCC(\n[11:28:53] SMILES Parse Error: check for mistakes around position 4:\n[11:28:53] CCC(\n[11:28:53] ~~~^\n[11:28:53] SMILES Parse Error: Failed parsing SMILES 'CCC(' for input: 'CCC('\n...........[11:28:53] WARNING: Proton(s) added/removed\n\n........................................................................................\n----------------------------------------------------------------------\nRan 121 tests in 0.704s\n\nOK\n"
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.literature",
+        "build",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"pilot_csv\": \"matches\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.literature",
+        "verify",
+        "--require-snapshots"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"measurement_rows\": 15,\n  \"compound_ids\": 10,\n  \"CSV_matches_transcription\": true,\n  \"XML_source_cells_verified\": 11,\n  \"visually_reviewed_PDF_records\": 4,\n  \"XML_checks_unavailable\": 0,\n  \"scientific_pair_review\": \"completed_with_narrowed_scope\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.review",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"reference_graphs_verified\": 12,\n  \"pilot_compound_ids\": 10,\n  \"measurements_assessed\": 15,\n  \"prospective_pairs_reviewed\": 5,\n  \"restricted_descriptive_pairs\": 3,\n  \"primary_equilibrium_pairs\": 0,\n  \"pair_statuses\": {\n    \"restricted_descriptive\": 3,\n    \"blocked_incomparable_measurements\": 1,\n    \"blocked_missing_measurements\": 1\n  }\n}\nCP1 decision: narrow; three descriptive comparisons; zero validated equilibrium pairs.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.dataset",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"curated_rows\": 9982,\n  \"prepared_source_rows\": 19795,\n  \"provenance_matched_rows\": 9982,\n  \"provisional_candidate_rows\": 7235,\n  \"strict_condition_verified_rows\": 0,\n  \"model_ready_rows\": 0,\n  \"reserved_case_overlap_rows\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.curation",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"total_candidates\": 7235,\n  \"standardised_records\": 7235,\n  \"stereoisomer_groups\": 183,\n  \"stereoisomer_rows\": 384,\n  \"unique_connectivity_cores\": 7034,\n  \"model_ready_rows\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.grouping",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"total_records\": 7235,\n  \"unique_connectivity_groups\": 7034,\n  \"unique_bemis_murcko_scaffolds\": 1610,\n  \"acyclic_molecules\": 1753,\n  \"stereoisomer_groups\": 183,\n  \"cp2_decision\": \"restricted_go_for_empirical_saturation_benchmarking\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.model_split",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"stage\": \"3.1\",\n  \"date\": \"2026-12-03\",\n  \"rdkit\": \"2026.03.6\",\n  \"input_sha256\": {\n    \"data/curation/aqsoldb_grouped.csv\": \"730d958601db810f9c430e5bbe7ff6ca0f4f4ec009dbf20a6fb3ec0732be31f1\",\n    \"config/model_split_policy.json\": \"1e73cd4f09cc9fb1784d6789b03e5f94721b68cca6851bc46023831593ca1676\",\n    \"data/curation/compound_registry.csv\": \"6259b2ef41752a79e32b18b8f3fdbe1d35625ac32b866db5888259b5e9d58b74\",\n    \"data/curation/case_study_holdout.csv\": \"f3988513df711076f067fe466cf8607e0993ec9fefa227a60c90f74f05d85784\",\n    \"config/study_protocol.json\": \"2b3b57a9ed7c511b6b7d5ee4c7717353a78799928949d3c98cf984e8b0e03159\",\n    \"config/grouping_policy.json\": \"5a9f65c7abe5c49e4f76d671128b7e19f31f5c646c5c9b45ffa51de2a2d320de\"\n  },\n  \"output_sha256\": {\n    \"data/modeling/features.csv\": \"47720ad831a9e915ab7832229af9c80573d540b15d9f736ac53049d0ecc3bca3\",\n    \"data/modeling/splits.csv\": \"a3e506d4d1ac10e0bf15bf0e19422f24f3c6361941446f91082e121662066b90\",\n    \"data/modeling/nearest_training.csv\": \"b0f75e3ebe49952313be79d6191cac684ab30e0e0ee6e16452e001895b06b481\",\n    \"data/modeling/case_similarity.csv\": \"ada4c9df5e3a1cd1bc71f3f727eba3bbe0c7507cc20a9c965b4b422ecabb468f\"\n  },\n  \"rows\": 7235,\n  \"feature_count\": 9,\n  \"development_count\": 5828,\n  \"test_count\": 1407,\n  \"group_count\": 3262,\n  \"cross_partition_connectivity_overlaps\": 0,\n  \"cross_partition_cyclic_scaffold_overlaps\": 0,\n  \"partitions\": {\n    \"dev_0\": {\n      \"rows\": 1360,\n      \"groups\": 1,\n      \"acyclic_rows\": 0,\n      \"similarity\": {\n        \"n\": 1360,\n        \"mean\": 0.452525,\n        \"median\": 0.444444,\n        \"max\": 0.8125,\n        \"ge_0.7\": 23,\n        \"ge_0.85\": 0,\n        \"ge_1.0\": 0\n      }\n    },\n    \"dev_1\": {\n      \"rows\": 1117,\n      \"groups\": 650,\n      \"acyclic_rows\": 346,\n      \"similarity\": {\n        \"n\": 1117,\n        \"mean\": 0.50766,\n        \"median\": 0.48,\n        \"max\": 1.0,\n        \"ge_0.7\": 146,\n        \"ge_0.85\": 63,\n        \"ge_1.0\": 43\n      }\n    },\n    \"dev_2\": {\n      \"rows\": 1117,\n      \"groups\": 653,\n      \"acyclic_rows\": 350,\n      \"similarity\": {\n        \"n\": 1117,\n        \"mean\": 0.507425,\n        \"median\": 0.47619,\n        \"max\": 1.0,\n        \"ge_0.7\": 156,\n        \"ge_0.85\": 79,\n        \"ge_1.0\": 49\n      }\n    },\n    \"dev_3\": {\n      \"rows\": 1117,\n      \"groups\": 651,\n      \"acyclic_rows\": 344,\n      \"similarity\": {\n        \"n\": 1117,\n        \"mean\": 0.489977,\n        \"median\": 0.46,\n        \"max\": 1.0,\n        \"ge_0.7\": 131,\n        \"ge_0.85\": 63,\n        \"ge_1.0\": 34\n      }\n    },\n    \"dev_4\": {\n      \"rows\": 1117,\n      \"groups\": 652,\n      \"acyclic_rows\": 359,\n      \"similarity\": {\n        \"n\": 1117,\n        \"mean\": 0.510206,\n        \"median\": 0.478261,\n        \"max\": 1.0,\n        \"ge_0.7\": 156,\n        \"ge_0.85\": 76,\n        \"ge_1.0\": 43\n      }\n    },\n    \"test\": {\n      \"rows\": 1407,\n      \"groups\": 655,\n      \"acyclic_rows\": 354,\n      \"similarity\": {\n        \"n\": 1407,\n        \"mean\": 0.524442,\n        \"median\": 0.5,\n        \"max\": 1.0,\n        \"ge_0.7\": 177,\n        \"ge_0.85\": 69,\n        \"ge_1.0\": 39\n      }\n    }\n  },\n  \"cases\": [\n    {\n      \"compound_id\": \"apigenin\",\n      \"nearest_development_ID\": \"A-2184\",\n      \"tanimoto\": 0.6666666666666666,\n      \"connectivity_overlap\": false\n    },\n    {\n      \"compound_id\": \"baicalein\",\n      \"nearest_development_ID\": \"A-2184\",\n      \"tanimoto\": 0.42,\n      \"connectivity_overlap\": false\n    },\n    {\n      \"compound_id\": \"chrysin\",\n      \"nearest_development_ID\": \"A-2184\",\n      \"tanimoto\": 0.6136363636363636,\n      \"connectivity_overlap\": false\n    },\n    {\n      \"compound_id\": \"luteolin\",\n      \"nearest_development_ID\": \"A-2184\",\n      \"tanimoto\": 0.7142857142857143,\n      \"connectivity_overlap\": false\n    }\n  ],\n  \"test_labels_evaluated\": false,\n  \"models_fitted\": 0\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.benchmark",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"verified\": \"development, frozen-test and case-study outputs exactly reproduced\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.benchmark_figures",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "CP3/CP4 figures verified\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-m",
+        "ai_pharma.candidate_proposals",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"stage\": \"5.1-5.3\",\n  \"decision\": \"no_go_for_prospective_model_ranking_evidence_led_measurements_only\",\n  \"coconut_candidates\": 0,\n  \"reference_graphs_audited\": 12,\n  \"selected_references\": 7,\n  \"selected_reference_ids\": [\n    \"acacetin\",\n    \"apigenin\",\n    \"baicalein\",\n    \"chrysin\",\n    \"kaempferol\",\n    \"luteolin\",\n    \"quercetin\"\n  ],\n  \"measurement_proposals\": 5,\n  \"new_predictions\": 0,\n  \"rankings_authorised\": 0,\n  \"selected_structural_screen_pass\": 6,\n  \"selected_development_overlap\": 1,\n  \"selected_test_overlap\": 0,\n  \"all_development_overlap\": 2,\n  \"all_test_overlap\": 1,\n  \"input_sha256\": {\n    \"config/candidate_proposal_policy.json\": \"02f746a241346f37679d944a94ebaf87dc3060632e73f3a0ceec5b71cb28f3cc\",\n    \"data/curation/compound_registry.csv\": \"6259b2ef41752a79e32b18b8f3fdbe1d35625ac32b866db5888259b5e9d58b74\",\n    \"data/curation/comparison_review.csv\": \"4a155dd05295a31b5f76b3cc1a9b8061eb21ab40333485444d4b54368ad3d8f0\",\n    \"data/curation/measurements.csv\": \"dcea755e99101bf9672dad9a293e537ff2cf02252fcda2074a0c6f655828df8e\",\n    \"data/curation/case_study_exposure_register.csv\": \"2e17e75e82f608ae399cf0edac04dde027878da0b83d901617a6eccb5b81ff27\",\n    \"config/model_evaluation_criteria.json\": \"6d674a8c6648c079f1a084b71d9c54b96a217e8ded5ec50ee6882bf235f85bec\",\n    \"reports/test_metrics.json\": \"66e3ae795e9ead8f3660348507098e3f89a7bd2e1a81d1ecbed4ffa9738bc17c\",\n    \"reports/case_study_analysis.json\": \"b841241ec578152aa297c939c7a6d90e316c23482a016aa99834bff4417a5253\",\n    \"data/curation/aqsoldb_grouped.csv\": \"730d958601db810f9c430e5bbe7ff6ca0f4f4ec009dbf20a6fb3ec0732be31f1\",\n    \"data/modeling/features.csv\": \"47720ad831a9e915ab7832229af9c80573d540b15d9f736ac53049d0ecc3bca3\",\n    \"data/modeling/splits.csv\": \"a3e506d4d1ac10e0bf15bf0e19422f24f3c6361941446f91082e121662066b90\"\n  },\n  \"output_sha256\": {\n    \"data/modeling/candidate_reference_audit.csv\": \"0cb628408b4a14e537e5c86ebf37022c0a9fe16c2b4224487d90778ae5686a65\",\n    \"data/modeling/measurement_proposals.csv\": \"ce34e427717b7dc4a6f6ddc2e92e19cbc7e229c2744f08e14b18403519427507\"\n  }\n}\n\n",
+      "stderr": ""
+    }
+  ],
+  "commands_passed": 11,
+  "commands_total": 11,
+  "unit_tests_ran": 121,
+  "unit_tests_skipped": 0,
+  "all_passed": true
+}

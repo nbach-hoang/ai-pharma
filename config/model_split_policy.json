@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "date": "2026-12-03",
+  "stage": "3.1",
+  "cp2_decision": "restricted_go_for_empirical_saturation_benchmarking",
+  "endpoint": "Reported aqueous saturation log10(mol/L); room-temperature context at dataset level only, individual measurement conditions unknown.",
+  "input_count": 7235,
+  "seed": 42,
+  "test_fraction": 0.2,
+  "development_folds": 5,
+  "split_rule": "Connected components of equal connectivity keys OR equal nonempty cyclic Bemis-Murcko scaffolds; acyclic molecules grouped by connectivity only. Keep largest component in development fold 0 to avoid a test dominated by one scaffold. Allocate remaining groups largest-first to largest remaining row-count deficit, with SHA-256 seeded ties. No labels used.",
+  "features": {
+    "mw": "RDKit Descriptors.MolWt (average molecular weight, g/mol)",
+    "clogp": "RDKit Crippen.MolLogP",
+    "tpsa": "RDKit rdMolDescriptors.CalcTPSA (default, square angstroms)",
+    "hbd": "RDKit Lipinski.NumHDonors",
+    "hba": "RDKit Lipinski.NumHAcceptors",
+    "aromatic_fraction": "aromatic heavy atoms / all heavy atoms",
+    "rotatable_bonds": "RDKit CalcNumRotatableBonds strict",
+    "hydroxyl_count": "Unique oxygen atoms matching [OX2H1]-[#6;!$(C=[O,S,N])] (non-acyl carbon-bound OH)",
+    "methoxy_count": "Unique oxygen atoms matching [OX2H0]([CH3])[#6;!$(C=[O,S,N])] (non-acyl methyl ether; dimethyl ether counted once)"
+  },
+  "similarity": {
+    "fingerprint": "Morgan bit vector, radius 2, 2048 bits, no chirality",
+    "metric": "Tanimoto",
+    "report_thresholds": [0.7, 0.85, 1.0],
+    "threshold_role": "Descriptive only; not acceptance or abstention criteria"
+  },
+  "fit_authorised": "development_only_after_3.1_checks",
+  "test_label_evaluation_authorised": false,
+  "scientific_scope": "No intrinsic equilibrium, controlled hydroxylation effect, or complete source independence claim. Original CP1 protocol remains frozen; this is the dated CP2 Restricted Go implementation addendum."
+}

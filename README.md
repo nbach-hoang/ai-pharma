@@ -6,7 +6,7 @@ Study three within-source hydroxylation comparisons using reported flavonoid sat
 
 **Start here:** [checkpoint and implementation plan](CHECKPOINT_PLAN.md). This is the saved reference for progress, clarification, and verification.
 
-Current state: **CP1 complete with a narrower scope; CP2 complete with a Restricted Go decision; CP3 ready to start.** The original pilot remains 15 assessed measurements / 10 compounds. The broad AqSolDB author snapshot contains 9,982 records, with 7,235 selected, standardised, and grouped into 7,034 connectivity cores and 1,610 Bemis-Murcko scaffolds with zero approved model-ready records. No model has been trained. **Next: step 3.1, compute fixed descriptors and save grouped cross-validation split assignments.**
+Current state: **CP1-CP6 closed (computational study complete).** CP3 RF test MAE 0.810; CP4 no confident ranking; CP5 evidence-led no-go fallback (12 references audited, 7 selected, 5 proposals; no COCONUT acquisition). CP6: 121/121 tests, 11/11 checks. Read the [final LaTeX report](reports/final/Flavonoid_Solubility_Final_Report.pdf). No experimental work performed.
 
 ## Project references
 
@@ -91,6 +91,30 @@ python -m ai_pharma.grouping check
 ```
 
 This step decomposes all candidate compounds into Bemis-Murcko scaffolds (1,610 cyclic scaffolds + acyclic class) and 2D connectivity cores (7,034 cores), analyzes stereoisomer label divergences, verifies that all 4 external case-study holdout compounds remain 100% unexposed from development candidates, and completes Checkpoint 2 with a Restricted Go decision for empirical room-temperature saturation modeling.
+
+## Model preparation and frozen splits
+
+```powershell
+python -m ai_pharma.model_split build
+python -m ai_pharma.model_split check
+```
+
+See [methodology](docs/MODEL_PREPARATION_STEP_3_1.md) and [CP3 progress](reports/checkpoints/CP3_progress.md). Fixed structure-only features, grouped partitions and residual fingerprint similarity are audited. No test labels are evaluated. The dated split policy records CP2 Restricted Go without altering the frozen CP1 protocol.
+
+## Model benchmark and chemical comparison
+
+See [CP3 report](reports/checkpoints/CP3_report.md), [CP4 report](reports/checkpoints/CP4_report.md), and [reproduction method](docs/MODEL_BENCHMARK_CP3_CP4.md). Re-run with pinned requirements-modeling.txt:
+
+```powershell
+python -m ai_pharma.benchmark check
+python -m ai_pharma.benchmark_figures check
+```
+
+## Final handoff
+
+- [CP5 decision](reports/checkpoints/CP5_report.md) and [CP6 closure](reports/checkpoints/CP6_report.md).
+- [Final report PDF](reports/final/Flavonoid_Solubility_Final_Report.pdf), [editable source ZIP](reports/final/Flavonoid_Solubility_LaTeX_Source.zip), [proposed experiment](docs/PROPOSED_CONTROLLED_SOLUBILITY.md), [five-minute briefing](reports/final/Melinda_5min_briefing.md).
+- Reproduce the computational workflow: `python -m ai_pharma.reproduce_final` (requires pinned dependencies and original local source snapshots). Actual log: `reports/reproduction_final.json`.
 
 ## Layout
 

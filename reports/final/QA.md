@@ -1,0 +1,9 @@
+# Final PDF QA
+- PDF: Flavonoid_Solubility_Final_Report.pdf
+- SHA-256: d6d0af73b4681b36e3b30c6333fcb4f1c71f892048bd0d160f7e67cc938a4af4
+- Engine: Tectonic 0.17.0 (XeTeX), cached default bundle v33, offline.
+- Build: 	ectonic -C --keep-logs --keep-intermediates --outdir build main.tex with project-local TECTONIC_CACHE_DIR. A read-only prior D-drive toolchain/cache was copied to this project's build area; no system install or C-drive output. Standard article/T1 replaced unavailable KOMA/fontspec packages; math sizes adjusted to cached fonts; explicit units used instead of siunitx.
+- Nine A4 pages, 581,035 bytes. Skill checker: zero errors, zero warnings; all expected phrases located. Final log has no overfull/underfull boxes, missing characters, undefined references/citations or rerun requests. Engine printed a fontconfig initialization warning; PDF built and all glyphs reviewed.
+- Opened contact sheet and every final page individually at 144 dpi. Page 1 title/abstract/equations clear; page 2 source and exclusions tables fit; page 3 metric and model table aligned; page 4 acceptance table and diagnostic figure readable; page 5 molecular panels and caption fit without clipping; page 6 descriptor table and chemical discussion readable; pages 7–8 proposal, validation and checkpoint tables clean; page 9 numbered citations and DOI text fit. No overlapping text, unreadable figures or overflow observed.
+- Spot-checked 7,235/5,828/1,407 counts, three concentration ratios and forest deltas, 0.810 test MAE, 6/6 gates, 12 audited references/7 selected/5 proposals, 121/121 tests and 11/11 checks against the original output tables/logs. The COCONUT dataset was not acquired, and no new laboratory experiment or ranking validation is claimed.
+- QA artifacts: qa/checks.json, qa/extracted-text.txt, digest-specific page images. Visual review complete for the exact PDF hash above.

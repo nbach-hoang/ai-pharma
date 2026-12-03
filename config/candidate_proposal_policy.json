@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "stage": "5.1-5.3",
+  "decision": "no_go_for_prospective_model_ranking_evidence_led_measurements_only",
+  "reason": "CP3 permits only coarse empirical estimates; CP4 finds no confident ranking and positional descriptor degeneracy. No new prospective predictions are needed for this fallback.",
+  "coconut": {
+    "download_url": "https://coconut.naturalproducts.net/download",
+    "api_documentation_url": "https://coconut.naturalproducts.net/api-documentation",
+    "api_attempt_url": "https://coconut.naturalproducts.net/vendor/rest/openapi.json",
+    "access_date": "2026-12-03",
+    "result": "Official download/API documentation located via search; local urllib request failed DNS resolution (getaddrinfo 11001). No release bytes or compound records retrieved. No COCONUT pilot, release hash or database membership claim.",
+    "pilot_target": [20, 50],
+    "actual_coconut_candidates": 0,
+    "status": "not_executed_under_no_go_fallback"
+  },
+  "fallback_rule": "Audit all twelve existing reference graphs; select union of the five frozen CP1 exact single-edit pairs in their recorded order, independent of model output. Do not treat this targeted set as representative of natural products. No virtual compounds.",
+  "proposal_pair_ids": ["OH_4PRIME", "OH_6", "OH_3PRIME", "OMETHYL_4PRIME", "OH_KAEMPFEROL_QUERCETIN"],
+  "availability": "not_checked_no_procurement",
+  "new_predictions_authorised": false,
+  "ranking_authorised": false
+}

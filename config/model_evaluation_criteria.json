@@ -1,0 +1,29 @@
+{
+  "stage": "3.3",
+  "date": "2026-12-03",
+  "frozen_at_utc": "2026-12-03T04:07:02.421163+00:00",
+  "test_evaluated_at_freeze": false,
+  "development_sha256": {
+    "data/modeling/development_predictions.csv": "4cdda51f6df2d8cda9b849031a4bc8d622fab0e531b9b7f806cdb56c2764cfe2",
+    "reports/development_metrics.json": "11a0cdde3deb66d534ef58105bb01dfd256f610924bd0f17ef4358a93214694d",
+    "config/model_training_policy.json": "e235118d9d2eec9d485490f62f0a8f419b47d0220db5619039bb00f2257fa738",
+    "reports/model_split_audit.json": "0815b71ffb4b29000fe095f71ecaed198be3ec22b95e46a5d1e0320414a432c4"
+  },
+  "selected_model": "random_forest",
+  "selection_rule": "Lowest pooled development MAE among ridge and RF; never reselect from test.",
+  "min_relative_mae_improvement": 0.1,
+  "max_eligible_mae": 1.0,
+  "min_eligible_n": 100,
+  "similarity_threshold": 0.5,
+  "feature_range_rule": "All nine features inside training min/max, tolerance 1e-9.",
+  "uncertainty": {
+    "eligible_development_n": 2458,
+    "absolute_residual_q90": 1.6595543533431432,
+    "pair_delta_abstention_threshold": 3.3191087066862863,
+    "min_test_empirical_coverage": 0.8,
+    "interpretation": "Descriptive OOF residual scale, not a confidence/prediction interval; pair threshold is a conservative heuristic, not a guarantee."
+  },
+  "rationale": "10% improvement is a pragmatic minimum against the median; one log unit is a tenfold error ceiling for coarse estimates, not precision chemistry. Similarity 0.50 and min/max are conservative operational screens, not validated domains. The OOF residual quantile is calibrated only using eligible development rows. CP2 found stereoisomer group label ranges mean 0.2004, max 2.3997 log units; these are heterogeneous labels, not experimental error bars. No confident ranking without independent comparable pair validation.",
+  "decision_rule": "Restricted go for coarse empirical estimates only if pooled development and test MAE each improve >=10% over median, eligible development and test MAE <=1, eligible test n>=100, and eligible test residual coverage >=80%. Otherwise no-go for prospective predictive use. Global or case-study pair rankings not validated by single-molecule metrics.",
+  "pair_rule": "Both molecules structurally eligible and absolute predicted delta strictly greater than 2*q90 necessary but not sufficient for ranking; no prospective ranking until comparable held-out pairs independently validate it."
+}

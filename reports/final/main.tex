@@ -1,0 +1,275 @@
+% Final local research report. Compile with XeLaTeX (or Tectonic).
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,booktabs,longtable,array,graphicx,enumitem,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Hydroxylation and reported aqueous solubility of flavonoids},pdfauthor={Ngoc Bach Hoang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\setlist{nosep,topsep=4pt}
+\setlist[itemize]{label=$\bullet$}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\DeclareMathSizes{10.95}{12}{8}{6}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\logS}{\log_{10}\!\left(S/(1\,\mathrm{mol\,L^{-1}})\right)}
+\newcommand{\um}{\ensuremath{\mu\mathrm{mol\,L^{-1}}}}
+\begin{document}
+\begin{flushleft}
+{\LARGE\bfseries Hydroxylation and reported aqueous solubility of flavonoids\par}
+\smallskip
+{\large A chemistry-guided evidence assessment and grouped machine-learning benchmark\par}
+\smallskip
+Ngoc Bach Hoang \\
+Nanyang Technological University, Chemistry and Biological Chemistry \\
+3 December 2026 \quad Final computational study report
+\end{flushleft}
+\hrule
+\vspace{5pt}
+\textbf{Abstract.}
+This study investigates whether molecular structure and simple physicochemical descriptors can explain reported aqueous saturation concentrations for closely related flavonoids. A literature pilot contains 15 condition-specific records from ten compounds; only three verified single-hydroxylation comparisons within one four-flavone study meet restricted descriptive criteria. No pair establishes controlled equilibrium solubility. An audited AqSolDB author snapshot yielded 7,235 benchmark records from 9,982 curated entries. Grouped development and held-out evaluation compared a median baseline, ridge regression and a random forest on nine structure-derived descriptors. The forest produced held-out mean absolute error (MAE) of 0.810 log units, 63.2\% below the median, passing all six prespecified benchmark gates. However, apigenin and baicalein have identical descriptors and identical predicted values despite an 8.39-fold difference in reported concentration. Two of three model directions agree descriptively; none supports a confident ranking. Consequently, the study concludes with a restricted empirical benchmark and five evidence-led experimental proposals, not validated analogue screening.
+
+\textbf{Keywords:} flavonoids; aqueous solubility; hydroxylation; molecular descriptors; grouped validation; chemical applicability domain.
+
+\section{Research question and endpoint}
+The original aim was to examine hydroxylation and O-methylation. The evidence review narrowed it to three verified hydroxylation transformations in the same primary study \cite{ng2005}. O-methylation remains a proposed matched experiment because reported conditions differ between the available studies. The question is whether simple models recover reported concentration changes, not whether the edits cause a particular intrinsic solubility.
+
+Solubility is represented as $\log S = \logS$. A reported right-to-left contrast is
+\[
+\Delta\log S=\log_{10}(S_{\rm right}/S_{\rm left}).
+\]
+The endpoint is reported intact-parent operational saturation concentration. The intrinsic and total equilibrium, kinetic, and unspecified endpoints remain distinct. Unknown pH, temperature, solid form or calibration mass basis is never imputed to certify comparability. Predictions are stored separately from measurements.
+
+\textbf{Study status.} The computational workflow and report are complete; no laboratory experiment, procurement, compound availability verification or external approval has occurred.
+
+\newpage
+\section{Evidence and benchmark construction}
+\subsection{Literature pilot}
+Four primary papers supply 15 measurements; a fifth reviewed method study supplies no numerical label. Twelve named reference molecular graphs were checked against saved PubChem properties, ten measured compound IDs and two reference-only IDs. Only four NG2005 records underlie the three restricted comparisons.
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{28mm}rP{44mm}P{69mm}@{}}
+\toprule
+Source & Records & Reported conditions & Disposition\\
+\midrule
+Ng et al. \cite{ng2005} & 4 & PBS+, 37\,$^\circ$C, 24 h; HPLC & Shared reported protocol; pH not restated, solid forms unknown, degradation observed. Descriptive only.\\
+Han et al. \cite{han2021} & 2 & Water / pH 7.4 buffer; 37\,$^\circ$C, 48 h & Acacetin, mass basis unknown; cross-study O-methylation contrast blocked.\\
+Rashidinejad et al. \cite{rash2023} & 4 & pH 7.0 phosphate buffer, 25\,$^\circ$C & Untreated values only; unspecified endpoint and sample-form limitations.\\
+Jangid et al. \cite{jangid2018} & 5 & Five media; conflicting temperature & Morin hydrate; solid stoichiometry and conversion basis unresolved.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rajhard et al. \cite{rajhard2021} informs method review but initial loadings are not saturation labels. Numerical transcriptions, original units, source locations and review overlays are separate. Eight original-source snapshots match their pinned hashes; eleven deposited XML cells are verified automatically, four NG2005 values have documented visual PDF checks.
+
+\subsection{AqSolDB acquisition and exclusions}
+The author repository snapshot at commit \texttt{8e02b548} (18 April 2020; retrieved 4 November 2026) was audited against its prepared source tables \cite{aqsoldb,aqdata}. All 9,982 curated IDs, values and structures matched the corresponding source rows; 19,795 prepared records were present, one fewer than the published count. No absent row was invented. The source is CC0, but a byte-identical Dataverse export was not verified.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{\hspace{12mm}}lr@{}}
+\toprule
+Primary exclusion & Rows & Primary exclusion & Rows\\
+\midrule
+Model-assisted selection (G2/G3) & 1,417 & Multiple components & 918\\
+Discordant repeats (G4) & 183 & Charged molecule & 82\\
+Outside element scope & 74 & No carbon & 66\\
+Identifier disagreement & 4 & Invalid SMILES & 2\\
+Reserved case study & 1 & Total excluded & 2,747\\
+\bottomrule
+\end{tabular}
+\end{center}
+Retain 7,235 records (6,674 G1 and 561 G5). Other flags may overlap: six parsed/supplied identifier disagreements were detected, of which four are primary exclusions. Reliability groups are curation metadata, not proof of measurement quality. All six condition fields are unknown in the broad table, so benchmark labels are heterogeneous and not validated intrinsic solubilities.
+
+\newpage
+\section{Modelling methods and results}
+\subsection{Representation and leakage controls}
+RDKit normalization and stereochemistry assignment yield 7,034 connectivity cores, 1,610 cyclic Bemis--Murcko scaffolds and 1,753 acyclic records. There are 183 stereoisomer collision groups (384 rows), with mean label range 0.2004 and maximum 2.3997 log units. The nine fixed descriptors are average molecular weight, calculated logP, TPSA, H-bond donors and acceptors, aromatic heavy-atom fraction, strict rotatable-bond count, non-acyl hydroxyl count and non-acyl methoxy count.
+
+Connected groups join equal connectivity keys or equal nonempty cyclic scaffolds; acyclic structures group by connectivity. The largest group (1,360 benzene-scaffold records) is assigned to development fold 0 to avoid a benzene-dominated test. With seed 42, the label-blind allocation fixes 5,828 development rows in five folds (1,360 and four times 1,117) plus 1,407 test rows. No connectivity or cyclic scaffold group crosses partitions. Four main flavones have no retained connectivity match, but analogue or complete experimental-source independence is not proven.
+
+The same folds compare a training median, ridge with within-fold standardized descriptors and $\alpha=1$, and a fixed random forest (200 trees, depth 12, minimum leaf 5, seed 42). No hyperparameter tuning or test-based model selection is performed. Development out-of-fold predictions select the forest; all models refit on development alone. The primary metric is
+\[
+\operatorname{MAE}=\frac{1}{n}\sum_{i=1}^n|\widehat{y}_i-y_i|,\qquad y_i=\log S_i.
+\]
+
+\subsection{Held-out performance}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Development MAE & Test MAE & Test RMSE & Group MAE\\
+\midrule
+Training median & 1.705 & 2.198 & 2.791 & 1.876\\
+Ridge & 0.978 & 1.084 & 1.409 & 1.090\\
+Random forest & \textbf{0.789} & \textbf{0.810} & \textbf{1.113} & \textbf{0.809}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Group MAE averages within-group MAEs with equal group weight. Forest development-fold MAEs range from 0.697 to 0.830; pooled improvement is 53.7\% in development and 63.2\% on test. The deliberately reserved benzene scaffold is not represented in the test, limiting generalization. There are 39 fingerprint-identical cross-partition neighbours (not equal graphs); forest MAE remains 0.812 after removing them. Excluding all 69 test rows with nearest-development similarity at least 0.85 gives MAE 0.815. The improvement is not solely attributable to those neighbours.
+
+\newpage
+\subsection{Frozen acceptance and applicability}
+The criteria were saved at 04:07:02 UTC on 3 December 2026 after development and before parsing test outcomes. Structural eligibility requires nearest-development Morgan radius-2, 2,048-bit Tanimoto similarity $\geq0.50$ and all nine features within development extrema. This is an operational screen, not a certified domain.
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{70mm}P{35mm}P{41mm}@{}}
+\toprule
+Frozen gate & Required & Observed\\
+\midrule
+Development improvement & $\geq10\%$ & 53.7\% (pass)\\
+Test improvement & $\geq10\%$ & 63.2\% (pass)\\
+Eligible development MAE & $\leq1.0$ & 0.760; $n=2,458$\\
+Eligible test MAE & $\leq1.0$ & 0.780; $n=760$\\
+Eligible test count & $\geq100$ & 760 (pass)\\
+Eligible test residual coverage & $\geq80\%$ & 89.34\% (pass)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/CP3_test_diagnostics.png}
+\caption{Held-out parity and absolute-error diagnostics. The dashed similarity line is the frozen structural screen; the parity line is equality. All 1,407 test predictions are shown, not only the eligible subset.}
+\label{fig:benchmark}
+\end{figure}
+
+The eligible development absolute-residual 90th percentile is $q_{90}=1.660$ log units; 760/1,407 (54.0\%) of test rows qualify structurally. A conservative pair-abstention heuristic requires $|\widehat{\Delta\log S}|>2q_{90}=3.319$ and both compounds eligible, but these are merely necessary conditions: independent comparable pair validation is also required. The residual scale is not an experimental error bar or a guaranteed predictive interval.
+
+\textbf{CP3 outcome: restricted go for coarse empirical estimates only.} All six gates pass. MAE and the applicability screen do not establish reliable ordering of structurally related compounds, thermodynamic equilibrium or prospective drug activity.
+
+\newpage
+\section{Chemical case studies}
+Three exact one-step molecular graph edits are verified. All use NG2005 reported 24 h operational concentrations at 37\,$^\circ$C in PBS+; unknown solubility pH, solid forms and degradation preclude controlled causal inference.
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{47mm}rrrl@{}}
+\toprule
+Edit & $S_L\to S_R$ (\um) & Reported $\Delta$ & RF $\Delta$ & Direction\\
+\midrule
+Chrysin $\to$ apigenin (4$'$) & $4.34\to3.27$ & $-0.123$ & $-0.468$ & Agrees\\
+Chrysin $\to$ baicalein (6) & $4.34\to27.42$ & $+0.801$ & $-0.468$ & Disagrees\\
+Apigenin $\to$ luteolin (3$'$) & $3.27\to59.95$ & $+1.263$ & $+0.377$ & Agrees\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/CP4_case_panels.png}
+\caption{Verified parent molecular graphs with the added hydroxyl group highlighted. Reported versus modelled right-minus-left $\log S$ differences; ranks withheld. Original concentrations: Ng et al., PDF p.5 \cite{ng2005}.}
+\label{fig:pairs}
+\end{figure}
+
+Predictions for these four reserved molecules were generated using the development-only refit. All three absolute predicted differences fall below the frozen abstention threshold; baicalein also fails the structural similarity screen. The model agrees with 2/3 directions descriptively, not three independent validation events.
+
+\newpage
+\section{Chemical interpretation and limitations}
+\subsection{What the representation misses}
+Each hydroxyl addition adds 15.999 g/mol to molecular weight, raises calculated TPSA by 20.23 square angstroms, adds one donor and one acceptor, and decreases calculated logP by 0.2944. Aromatic fraction changes slightly with increased heavy-atom count. Other counts remain fixed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Compound & MW & cLogP & TPSA & OH & RF $\log S$ & Similarity\\
+\midrule
+Chrysin & 254.241 & 2.8712 & 70.67 & 2 & $-3.664$ & 0.614\\
+Apigenin & 270.240 & 2.5768 & 90.90 & 3 & $-4.132$ & 0.667\\
+Baicalein & 270.240 & 2.5768 & 90.90 & 3 & $-4.132$ & 0.420\\
+Luteolin & 286.239 & 2.2824 & 111.13 & 4 & $-3.754$ & 0.714\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Directly demonstrated limitation.} Apigenin and baicalein have identical values for all nine descriptors. For any deterministic model $f$ built only on those descriptors, equality of feature vectors entails $f(\mathbf{x}_{\rm apigenin})=f(\mathbf{x}_{\rm baicalein})$. Their reported concentrations nevertheless differ by $27.42/3.27=8.39$-fold. This establishes a representational degeneracy, not an isolated causal positional effect.
+
+\begin{itemize}
+\item \textbf{4$'$-OH:} the reported ratio is 0.753. Added phenolic OH could improve hydration; altered crystal packing, ionization or parent degradation could offset it. The observed decrease is not explained by a measured mechanism.
+\item \textbf{6-OH:} the reported ratio is 6.318, opposite to the forest direction. A-ring hydrogen bonding and solid packing are hypotheses; the separate stability study particularly restricts interpretation of chrysin and baicalein.
+\item \textbf{3$'$-OH:} the reported ratio is 18.333. Adjacent B-ring hydroxyls could influence hydrogen bonding, speciation and oxidation susceptibility. The model underestimates the observed contrast, and no mechanism is established.
+\end{itemize}
+
+\subsection{Limits of inference}
+The literature observations share molecules and a study protocol but do not constitute independently repeated, condition-certified experiments. In the broad benchmark, unknown endpoint, medium, pH, temperature, method and solid form preclude assigning thermodynamic meaning to predictions. Local analogue overlap remains possible despite connectivity and scaffold grouping. The nine features do not encode positional motifs, stereochemical effects or experimental crystal structures.
+
+A more position-sensitive representation may be worth investigating, but it must be trained without the reserved independent validation set. Tuning to the three already observed comparisons and then calling them independent would invalidate the evaluation.
+
+\textbf{CP4 outcome: restricted descriptive only.} No confident ranking is supported (0/3); neither intrinsic-solubility nor causal claims are warranted.
+
+\newpage
+\section{Evidence-led measurement proposals}
+CP5's prospective ranking branch is a no-go under the frozen decision. COCONUT public download and API documentation were located \cite{coconut,coconutdownload}; a local API specification request failed DNS resolution. No COCONUT release bytes or compound records were retrieved, and the planned 20--50-compound screen was not carried out. The explicit fallback audits the twelve previously verified references and selects the union of the five original exact-edit pairs, independent of prediction values.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Selected reference & Similarity & Pilot records & Structural screen / overlap\\
+\midrule
+Acacetin & 0.727 & 2 & Pass; none in retained pool\\
+Apigenin & 0.667 & 1 & Pass; none\\
+Baicalein & 0.420 & 1 & Fail; none\\
+Chrysin & 0.614 & 1 & Pass; none\\
+Kaempferol & 0.784 & 0 & Pass; none\\
+Luteolin & 0.714 & 1 & Pass; none\\
+Quercetin & 1.000 & 0 & Pass; development C-2442\\
+\bottomrule
+\end{tabular}
+\end{center}
+All seven reference structures are real named compounds, not virtual modifications. Six pass the structural screen; quercetin is exposed in development, so it is not an independent model-validation candidate. Luteolin appeared in the upstream curated export but was excluded. Availability is unverified for all compounds. No new CP5 predictions are issued.
+
+\begin{center}
+\small
+\begin{tabular}{@{}P{53mm}P{103mm}@{}}
+\toprule
+Proposed pair & Experiment question (not ranked by solubility)\\
+\midrule
+Chrysin / apigenin & Does the small reported 4$'$-OH decrease persist when pH, solid form and stability are controlled?\\
+Chrysin / baicalein & Does the opposite 6-OH direction persist when degradation is monitored?\\
+Apigenin / luteolin & Does the large reported 3$'$-OH increase persist under the same conditions?\\
+Apigenin / acacetin & Can a same-condition O-methylation comparison resolve the existing cross-study confounding?\\
+Kaempferol / quercetin & Can a matched flavonol pair supply a new controlled positional-hydroxylation comparison?\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first three proposals require four flavones, not six independent samples. The other two proposals increase the total to seven distinct compounds. All five comparisons are unperformed. Neither compound counts nor structural eligibility justify a prospective ranking.
+
+\section{Proposed experimental validation}
+A facilities-dependent pilot should first establish authenticated compound identity, purity, hydration/solvate basis and initial/residual solid forms. Use one defined aqueous buffer (proposed pH 7.4 and 25\,$^\circ$C) with recorded composition, ionic strength, measured pH and temperature. A separate 37\,$^\circ$C block may link to the NG2005 protocol; do not pool conditions.
+
+\newpage
+\section*{Experimental validation (continued)}
+Use an analyst-approved excess-solid saturation method. Evaluate a pilot time course (e.g., 6, 24 and 48 h) with independent triplicates as a feasibility design, randomized vial and analytical order, blanks, calibration/QC samples and separation/filter recovery checks. Verify plateau, residual excess solid, parent stability and analytical selectivity/recovery using HPLC or LC--MS as appropriate. Set analytical tolerances following method qualification and before comparative results; if the plateau or stability fails, report timed operational concentration rather than equilibrium solubility.
+
+Record individual measured concentrations, original units, sample/batch IDs, time, pH, temperature, solid form and named replicate uncertainty. Do not convert unknown hydrate mass bases or encode below-quantification values as zero. Report log differences and ratios with appropriate uncertainty, and avoid declaring direction if uncertainty includes zero. The seven existing compounds are not a fresh independent ML ranking-validation set; that requires a distinct reserved set and prespecified ranking metrics. No protocol has been performed or approved.
+
+\section{Reproducibility and final decisions}
+The input/source and output hashes, label-blind split assignments, development-only model selection, dated criteria, held-out predictions, case tables and evidence-only proposals are saved. The complete workflow was rerun from saved inputs: \textbf{121/121 unit tests} with none skipped, and \textbf{11/11 verification commands} passed, including original-source hashes, curation, grouping, exact model output regeneration and candidate audits. These are computational checks, not independent scientific validation.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lP{127mm}@{}}
+\toprule
+Checkpoint & Closure\\
+\midrule
+CP1 & Narrow: 3 descriptive comparisons, zero validated equilibrium pairs.\\
+CP2 & Restricted Go: 7,235 structurally curated empirical benchmark records.\\
+CP3 & Restricted Go: 6/6 gates passed; coarse estimates only.\\
+CP4 & Descriptive: 2/3 direction matches, zero confident rankings.\\
+CP5 & No-Go for predictive ranking; 5 evidence-led measurement proposals.\\
+CP6 & Final computational report, reproducibility log and local briefing.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Conclusion.} The forest is demonstrably more accurate than a median baseline on the frozen empirical benchmark. Yet increasing hydroxyl count does not guarantee a rise in reported concentration, and the descriptor degeneracy prevents distinguishing apigenin from baicalein. The defensible scientific outcome is a scoped benchmark, a concrete representational limitation and a controlled-measurement programme, not a claim of validated solubility ranking.
+
+\textbf{Data and code availability.} The local repository contains pinned inputs and source manifests in the data directory, frozen criteria in config, and exact prediction and evidence tables in the modeling subdirectory. The full verification log is \path{reports/reproduction_final.json}. Reproduce the workflow with the module \path{ai_pharma.reproduce_final}. Python 3.14.6, RDKit 2026.3.6, NumPy 2.5.2, scikit-learn 1.9.0. Original experimental values remain unchanged. No new laboratory results, clinical claims or external approval are reported.
+
+\input{references.tex}
+\end{document}
+
